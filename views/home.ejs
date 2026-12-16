@@ -455,12 +455,12 @@
           <div class="faq" role="list">
             <% faqItems.forEach(function(it, idx){ %>
               <div class="faq__item" role="listitem">
-                <button class="faq__q" type="button">
+                <button class="faq__q" type="button" aria-expanded="false" aria-controls="home-faq-answer-<%= idx %>">
                   <span class="faq__num" dir="ltr"><%= String(idx + 1).padStart(2, '0') %></span>
                   <span class="faq__qText"><%= it.q %></span>
-                  <span class="faq__icon">+</span>
+                  <span class="faq__icon" aria-hidden="true">+</span>
                 </button>
-                <div class="faq__a"><%= it.a %></div>
+                <div class="faq__a" id="home-faq-answer-<%= idx %>" role="region"><%= it.a %></div>
               </div>
             <% }) %>
           </div>

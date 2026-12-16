@@ -6625,7 +6625,6 @@ body.consent-open .waBtn {
   color: var(--pp-ink);
   line-height: 1.22;
   font-weight: 800;
-  letter-spacing: -0.01em;
 }
 .products-page a { text-decoration: none; color: inherit; }
 .products-page img { display: block; max-width: 100%; }
