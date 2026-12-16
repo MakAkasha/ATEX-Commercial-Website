@@ -37,7 +37,10 @@ const ATTRIBUTION_FIELDS = [
   "referrer",
 ];
 
-const SEND_TIMEOUT_MS = 10 * 1000;
+const SMTP_TIMEOUT_MS = 10 * 1000;
+// FormSubmit was measured taking 51-72s to answer (2026-12-16). Cutting it off
+// early would count an accepted email as failed and send it again.
+const FORMSUBMIT_TIMEOUT_MS = 2 * 60 * 1000;
 const POLL_INTERVAL_MS = 30 * 1000;
 const BATCH_SIZE = 20;
 
@@ -68,9 +71,9 @@ function createTransport(config) {
     // Never send the mailbox password over an unencrypted connection.
     requireTLS: Boolean(config.smtpUser),
     auth: config.smtpUser ? { user: config.smtpUser, pass: config.smtpPass } : undefined,
-    connectionTimeout: SEND_TIMEOUT_MS,
-    greetingTimeout: SEND_TIMEOUT_MS,
-    socketTimeout: SEND_TIMEOUT_MS,
+    connectionTimeout: SMTP_TIMEOUT_MS,
+    greetingTimeout: SMTP_TIMEOUT_MS,
+    socketTimeout: SMTP_TIMEOUT_MS,
   });
 }
 
@@ -98,7 +101,7 @@ async function sendViaFormSubmit(config, row) {
       Accept: "application/json",
       Referer: `${config.siteOrigin}/contact-us`,
     },
-    signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    signal: AbortSignal.timeout(FORMSUBMIT_TIMEOUT_MS),
     body: JSON.stringify({
       _subject: "ATEX Contact Form Submission",
       _template: "table",
