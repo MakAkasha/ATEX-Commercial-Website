@@ -413,7 +413,7 @@ app.get("/llms.txt", (req, res) => {
     }
 
     const md = [
-      "# ATEX (إي تي إي إكس التجارية)",
+      "# ATEX (أتكس)",
       "",
       "> Saudi Arabian IoT systems integrator specializing in smart buildings, smart homes, smart hotels, smart offices, EV charging, security systems, BMS, ICT infrastructure, LED screens, facade lighting, and central vacuum systems.",
       "",
@@ -421,6 +421,7 @@ app.get("/llms.txt", (req, res) => {
       "",
       "ATEX is a Saudi-based technology company headquartered in Jeddah, Saudi Arabia. We design, deploy, and maintain Internet of Things (IoT) solutions for residential, commercial, government, industrial, healthcare, education, and smart-city projects across the Kingdom.",
       "",
+      "- **Legal name**: ATEX Company Commercial (شركة إيه تي إي إكس التجارية)",
       "- **Website**: " + baseUrl,
       "- **Sales**: +966 50 933 0008",
       "- **Support and customer care**: +966 57 988 0885",

@@ -182,6 +182,7 @@ router.get("/", (req, res) => {
         "@type": "LocalBusiness",
         "@id": `${siteUrl}#organization`,
         "name": "ATEX",
+        "legalName": ["شركة إيه تي إي إكس التجارية", "ATEX Company Commercial"],
         "alternateName": "أتكس",
         "url": siteUrl,
         "logo": {
@@ -860,6 +861,7 @@ router.get("/contact-us", (req, res) => {
         "mainEntity": {
           "@type": "Organization",
           "name": "ATEX",
+          "legalName": ["شركة إيه تي إي إكس التجارية", "ATEX Company Commercial"],
           "url": siteUrl,
           "telephone": "+966509330008",
           "address": {

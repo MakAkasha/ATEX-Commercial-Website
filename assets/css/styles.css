@@ -7155,6 +7155,9 @@ body.consent-open .waBtn {
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.68);
 }
+.footer--v2 .footer__copyright {
+  letter-spacing: 0;
+}
 
 /* giant faint brand watermark bleeding off the bottom */
 .footer--v2 .footer__watermark {
