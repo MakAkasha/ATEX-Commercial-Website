@@ -201,6 +201,18 @@ function migrate() {
     }
   });
 
+  // Email delivery state (server/contactMailer.js). Rows that predate this
+  // migration keep status '' and are never emailed again.
+  [
+    ["email_status", "TEXT NOT NULL DEFAULT ''"],
+    ["email_attempts", "INTEGER NOT NULL DEFAULT 0"],
+    ["email_next_at", "INTEGER NOT NULL DEFAULT 0"],
+  ].forEach(([col, type]) => {
+    if (!contactCols.some((c) => c.name === col)) {
+      db.exec(`ALTER TABLE contact_submissions ADD COLUMN ${col} ${type}`);
+    }
+  });
+
   // Ensure a default home content exists (id=1)
   const row = db.prepare("SELECT content_json FROM home_content WHERE id = 1").get();
   if (!row) {

@@ -630,4 +630,5 @@ app.use((err, req, res, next) => {
 
 app.listen(config.port, config.host, () => {
   console.log(`[ATEX] server running on http://${config.host}:${config.port} (${config.nodeEnv})`);
+  contactRoutes.startContactMailer();
 });

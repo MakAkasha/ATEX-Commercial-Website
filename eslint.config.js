@@ -30,6 +30,7 @@ const nodeGlobals = {
   TextEncoder: "readonly",
   TextDecoder: "readonly",
   AbortController: "readonly",
+  AbortSignal: "readonly",
   fetch: "readonly",
   Headers: "readonly",
   Request: "readonly",

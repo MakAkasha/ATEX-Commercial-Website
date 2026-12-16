@@ -4,7 +4,7 @@
  * POST /api/contact — field validation and the per-IP rate limit.
  *
  * NO OUTBOUND REQUESTS. Verified against server/routes/contact.js: the
- * formsubmit.co call lives in `forwardContactEmail()`, which returns early when
+ * outbound calls live in server/contactMailer.js, which returns early when
  * `config.contactEmailForwardEnabled` is false. That flag is
  * CONTACT_EMAIL_FORWARD_ENABLED (server/config.js), which the harness pins to
  * "false" for every server it starts.
@@ -53,10 +53,10 @@ describe("POST /api/contact validation", () => {
 
   it("the outbound email forward is disabled for this run", async () => {
     // Sanity check that the flag actually took: a successful submission reports
-    // email_forwarded:false, which only happens when the fetch was never made.
+    // email_queued:false, which only happens when nothing is handed to the mailer.
     const res = await srv.post("/api/contact", VALID_BODY, sameOrigin(srv));
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { ok: true, email_forwarded: false });
+    assert.deepEqual(await res.json(), { ok: true, email_queued: false });
   });
 
   it("missing name returns 400 MISSING_FIELDS", async () => {

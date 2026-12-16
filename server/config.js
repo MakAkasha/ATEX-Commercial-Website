@@ -89,6 +89,15 @@ function getConfig() {
     contactRateLimitLimit: parseIntSafe(process.env.CONTACT_RATE_LIMIT_LIMIT, 20),
     contactEmailForwardEnabled: parseBool(process.env.CONTACT_EMAIL_FORWARD_ENABLED, true),
     contactEmailTo: String(process.env.CONTACT_EMAIL_TO || "atexksa.iot@gmail.com").trim(),
+    formSubmitUrl: String(process.env.CONTACT_FORMSUBMIT_URL || "https://formsubmit.co/ajax").trim(),
+    siteOrigin: SITE_ORIGIN,
+
+    // ATEX mail server for contact-form emails. Empty SMTP_HOST = FormSubmit only.
+    smtpHost: String(process.env.SMTP_HOST || "").trim(),
+    smtpPort: parseIntSafe(process.env.SMTP_PORT, 587),
+    smtpUser: String(process.env.SMTP_USER || "").trim(),
+    smtpPass: String(process.env.SMTP_PASS || ""),
+    smtpFrom: String(process.env.SMTP_FROM || process.env.SMTP_USER || "").trim(),
 
     cspReportOnly: parseBool(process.env.CSP_REPORT_ONLY, false),
     cspDirectives: buildCspDirectives(),
