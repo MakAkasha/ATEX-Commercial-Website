@@ -22,6 +22,8 @@ const path = require("node:path");
 const { describe, it, before, after } = require("node:test");
 
 const sharp = require("sharp");
+// libvips caches open files, and Windows refuses to delete a folder holding one.
+sharp.cache(false);
 
 const { startServer } = require("./helpers/server");
 const { withExifAndGps, EXIF_MAKE_MARKER, GPS_LATITUDE_BYTES } = require("./helpers/exif-jpeg");

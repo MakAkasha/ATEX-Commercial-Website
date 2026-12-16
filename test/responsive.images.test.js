@@ -179,14 +179,14 @@ describe("responsiveImage: candidates come only from files that exist", () => {
   });
 
   it("caches an existence check and re-checks once the TTL lapses", () => {
-    const { picture } = createResponsiveImage({ roots, ttlMs: 50 });
+    const { picture } = createResponsiveImage({ roots, ttlMs: 1000 });
 
     assert.ok(!picture("/pics/late.jpg", {}).includes("<picture"), "no derivatives yet");
     fs.writeFileSync(path.join(dir, "pics", "late.jpg"), "x");
     fs.writeFileSync(path.join(dir, "pics", "late-320.webp"), "x");
     assert.ok(!picture("/pics/late.jpg", {}).includes("<picture"), "still serving the cached miss");
 
-    const waitUntil = Date.now() + 80;
+    const waitUntil = Date.now() + 1100;
     while (Date.now() < waitUntil) {
       /* busy-wait: the cache is time-based and this test must not be async */
     }
