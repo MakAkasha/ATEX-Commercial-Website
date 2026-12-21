@@ -60,11 +60,6 @@
               <div class="solutionsPage__detailHeader">
                 <p class="solutionsPage__detailKicker">تفاصيل الحل</p>
                 <h2 id="solution-detail-title"><%= solution.title %></h2>
-                <div class="solutionsPage__useCases">
-                  <% (solution.useCases || []).slice(0, 3).forEach(function(u){ %>
-                    <span><%= u %></span>
-                  <% }) %>
-                </div>
               </div>
 
               <div class="solutionsPage__detailIntro">
@@ -157,7 +152,7 @@
         <section class="section" aria-label="قطاعات مرتبطة">
           <div class="container">
             <div class="section__head">
-              <p class="solutionsPage__sectionKicker">RELATED INDUSTRIES</p>
+              <p class="solutionsPage__sectionKicker">قطاعات ذات صلة</p>
               <h2>قطاعات يرتبط بها هذا الحل</h2>
             </div>
             <%- include('partials/industries-grid', { items: relatedIndustries }) %>
@@ -171,7 +166,7 @@
         <section class="section" id="solutions" aria-label="حلول ذات صلة">
           <div class="container">
             <div class="section__head">
-              <p class="solutionsPage__sectionKicker">RELATED SOLUTIONS</p>
+              <p class="solutionsPage__sectionKicker">حلول ذات صلة</p>
               <h2>حلول أخرى قد تهمكم</h2>
               <p>أنظمة أخرى تركّبها أتكس.</p>
             </div>

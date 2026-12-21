@@ -9265,3 +9265,13 @@ html[dir="ltr"] .industriesShowcase__card::before {
 .subpage--contact .contactPage__formWrap {
   background: #fff;
 }
+
+/* === Review 2026-12 R2: SPEED + DESIGN === */
+/* Breadcrumb links reach the 44px touch minimum on phones. */
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
