@@ -1660,9 +1660,20 @@ function initScrollProgress() {
     el.style.width = `${pct}%`;
   };
 
+  // One layout read per frame instead of one per scroll event.
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+
   update();
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
 }
 
 function initHeroWordCycle() {
