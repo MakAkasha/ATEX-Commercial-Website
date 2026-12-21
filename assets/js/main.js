@@ -969,6 +969,230 @@ function initTilt() {
   });
 }
 
+const ARABIC_CHAR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+
+// Wraps WHOLE words (never letters: Arabic letters join, so a per-letter split
+// would break the shapes) in inline-block spans, keeping a real space between
+// them so the line still wraps naturally and the text reads in order. A run of
+// consecutive non-Arabic words ("Smart Home") stays in one span, because
+// separate inline-blocks would flip their order inside an RTL line. Returns []
+// and leaves the element alone if it holds anything but plain text.
+function splitWords(el) {
+  if (!el || el.children.length) return [];
+  const text = (el.textContent || "").trim();
+  if (!text) return [];
+
+  const groups = [];
+  text.split(/\s+/).forEach((token) => {
+    const last = groups[groups.length - 1];
+    if (last !== undefined && !ARABIC_CHAR.test(token) && !ARABIC_CHAR.test(last)) {
+      groups[groups.length - 1] = `${last} ${token}`;
+      return;
+    }
+    groups.push(token);
+  });
+
+  el.textContent = "";
+  return groups.map((group, i) => {
+    if (i) el.appendChild(document.createTextNode(" "));
+    const span = document.createElement("span");
+    span.className = "motionWord";
+    span.textContent = group;
+    el.appendChild(span);
+    return span;
+  });
+}
+
+// HERO: the video layer settles from a slight zoom, the title arrives word by
+// word and the rest of the copy follows; on scroll the video drifts at half
+// speed while the copy lifts and fades. The scroll tweens are scrubbed, so
+// scrolling back up replays them in reverse.
+function initHeroMotion(gsap, hasScrollTrigger) {
+  const hero = qs(".heroVideo");
+  if (!hero) return;
+
+  const media = qs(".heroVideo__media", hero);
+  // The wrapper of .heroVideo__content: that element already carries a CSS
+  // translateX, which a GSAP y-tween would freeze at its current value.
+  const inner = qs(".heroVideo__inner", hero);
+
+  if (media) gsap.fromTo(media, { scale: 1.15 }, { scale: 1, duration: 2.5, ease: "power2.out" });
+
+  const words = splitWords(qs(".heroVideo__titleStatic", hero));
+  const intro = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.1 });
+  if (words.length) {
+    intro.from(
+      words,
+      { opacity: 0, y: 40, filter: "blur(10px)", duration: 0.9, stagger: 0.12, clearProps: "filter,opacity,transform" },
+      0
+    );
+  }
+  [
+    [".heroVideo__kicker", 0.7],
+    [".heroVideo__cycleWrap", 0.95],
+    [".heroVideo__desc", 1.15],
+    [".heroVideo__actions", 1.35],
+  ].forEach(([selector, at]) => {
+    const el = qs(selector, hero);
+    if (el) intro.from(el, { opacity: 0, y: 24, duration: 0.7, clearProps: "opacity,transform" }, at);
+  });
+
+  if (!hasScrollTrigger) return;
+
+  if (media) {
+    gsap.to(media, {
+      yPercent: 50,
+      ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 },
+    });
+  }
+  if (inner) {
+    gsap.to(inner, {
+      y: -80,
+      opacity: 0,
+      ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom 35%", scrub: 0.4 },
+    });
+  }
+}
+
+// HOME HEADINGS: each section's h2 reveals word by word, then the rest of the
+// head (kicker, subheading) fades in just after. Opacity, translate and blur
+// only: no overflow mask, which would clip Arabic dots.
+function initHeadingReveals(gsap) {
+  qsa(".section__head").forEach((head) => {
+    const h2 = qs("h2", head);
+    if (!h2) return;
+
+    const words = splitWords(h2);
+    const rest = Array.from(head.children).filter((child) => !child.contains(h2));
+    const reveal = gsap.timeline({ scrollTrigger: { trigger: head, start: "top 85%", once: true } });
+
+    reveal.from(words.length ? words : [h2], {
+      opacity: 0,
+      y: 36,
+      filter: "blur(8px)",
+      duration: 0.8,
+      ease: "power3.out",
+      stagger: 0.08,
+      clearProps: "filter,opacity,transform",
+    });
+    if (rest.length) {
+      reveal.from(
+        rest,
+        { opacity: 0, y: 16, duration: 0.6, ease: "power2.out", stagger: 0.08, clearProps: "opacity,transform" },
+        ">-0.35"
+      );
+    }
+  });
+}
+
+// HOME CARDS: the photo wipes in from the inline-start edge while it settles
+// from a zoom, then the card text fades up. The photo layer reads --wipe and
+// --zoom (see the motion block at the end of styles.css), whose CSS defaults
+// mean fully visible, so no JS / reduced motion shows the finished card.
+function initCardPhotoReveals(gsap) {
+  const groups = [
+    { cards: qsa("#solutions .solutionCard"), text: ".solutionCard__num, .solutionCard__body" },
+    { cards: qsa("#industries .industriesShowcase__card"), text: ".industriesShowcase__index, h3" },
+  ];
+
+  groups.forEach(({ cards, text }) => {
+    if (!cards.length) return;
+    gsap.set(cards, { "--wipe": 1, "--zoom": 1.25 });
+    gsap.set(
+      cards.flatMap((card) => qsa(text, card)),
+      { opacity: 0, y: 18 }
+    );
+
+    window.ScrollTrigger.batch(cards, {
+      start: "top 88%",
+      once: true,
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          "--wipe": 0,
+          "--zoom": 1,
+          duration: 1.2,
+          ease: "power3.out",
+          stagger: 0.12,
+          clearProps: "--wipe,--zoom",
+        });
+        batch.forEach((card, i) => {
+          gsap.to(qsa(text, card), {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            delay: 0.75 + i * 0.12,
+            clearProps: "opacity,transform",
+          });
+        });
+      },
+    });
+  });
+}
+
+// PROCESS: an amber progress line grows along the rail as the section scrolls
+// by (vertical on phones, horizontal from 1024px, like the rail itself), and
+// each numbered marker pops once when the line reaches it. The line is the
+// .processFlow::after pseudo-element, driven through --pf-progress.
+function initProcessProgress(gsap) {
+  const flow = qs("#process .processFlow");
+  const markers = flow ? qsa(".processFlow__stepNo", flow) : [];
+  if (!markers.length) return;
+
+  const horizontalMq = window.matchMedia("(min-width: 1024px)");
+  let reachedAt = [];
+  const popped = new Set();
+
+  // Where along the line (0..1) each marker sits, measured from the end the
+  // line grows from, so the pop lands when the visible tip gets there.
+  const measure = () => {
+    const rect = flow.getBoundingClientRect();
+    const horizontal = horizontalMq.matches;
+    const rtl = getComputedStyle(flow).direction === "rtl";
+    const length = horizontal ? rect.width : rect.height;
+    const half = markers[0].offsetWidth / 2;
+    reachedAt = markers.map((marker) => {
+      const box = marker.getBoundingClientRect();
+      const centre = horizontal ? box.left + box.width / 2 : box.top + box.height / 2;
+      const along = horizontal ? (rtl ? rect.right - centre : centre - rect.left) : centre - rect.top;
+      return Math.min(1, Math.max(0, (along - half) / Math.max(1, length - half * 2)));
+    });
+  };
+
+  const popReached = (progress) => {
+    if (progress <= 0.001) return;
+    markers.forEach((marker, i) => {
+      if (popped.has(i) || progress < reachedAt[i]) return;
+      popped.add(i);
+      gsap.to(marker, { "--pf-pop": 1, duration: 0.55, ease: "back.out(2.4)", clearProps: "--pf-pop" });
+    });
+  };
+
+  gsap.set(markers, { "--pf-pop": 0.4 });
+  gsap.fromTo(
+    flow,
+    { "--pf-progress": 0 },
+    {
+      "--pf-progress": 1,
+      ease: "none",
+      onUpdate() {
+        popReached(this.progress());
+      },
+      scrollTrigger: {
+        trigger: flow,
+        start: () => (horizontalMq.matches ? "top 80%" : "top 70%"),
+        end: () => (horizontalMq.matches ? "bottom 35%" : "bottom 60%"),
+        scrub: 0.5,
+        invalidateOnRefresh: true,
+        onRefresh: measure,
+      },
+    }
+  );
+  measure();
+}
+
 function initGsap() {
   const motion = getMotionContext();
 
@@ -1004,6 +1228,21 @@ function initGsap() {
     gsap.to(heroScenes, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out", delay: 0.1 });
   }
 
+  // Home only (the video hero exists nowhere else): bolder intro and scroll motion.
+  // The heads and cards it takes over are left out of the generic reveal below.
+  const isHome = !!qs(".heroVideo");
+  initHeroMotion(gsap, canUseScrollTrigger);
+  if (isHome && canUseScrollTrigger) {
+    initHeadingReveals(gsap);
+    initCardPhotoReveals(gsap);
+    initProcessProgress(gsap);
+  }
+  const homeOwned = new Set(
+    isHome && canUseScrollTrigger
+      ? qsa(".section__head, #solutions .solutionCard, #industries .industriesShowcase__card")
+      : []
+  );
+
   // Ambient loops (desktop/fine pointer only)
   if (ambientMotion) {
     const orbA = qs(".orb--a");
@@ -1038,9 +1277,11 @@ function initGsap() {
   sections.forEach((sec) => {
     if (["process", "faq", "platform", "social-proof"].includes(sec.id)) return;
     const isWhySection = sec.id === "why";
-    const items = isWhySection
-      ? qsa(".section__head, .whyKeypoints__item", sec)
-      : qsa(".section__head, .grid > *, .industriesShowcase__grid > *, .finalCta__band, .banner, .cta, .footer", sec);
+    const items = (
+      isWhySection
+        ? qsa(".section__head, .whyKeypoints__item", sec)
+        : qsa(".section__head, .grid > *, .industriesShowcase__grid > *, .finalCta__band, .banner, .cta, .footer", sec)
+    ).filter((el) => !homeOwned.has(el));
     if (!items.length) return;
 
     gsap.from(items, {

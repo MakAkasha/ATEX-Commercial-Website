@@ -8938,3 +8938,89 @@ html body .solutionsPage__hero li span {
     direction: rtl;
   }
 }
+
+/* ============================================================
+   HOME MOTION (preview): word-split headings, card photo wipe,
+   process progress line.
+   Every default below means "fully shown". main.js sets the hidden
+   starting values on the elements (inline), and only when motion is
+   allowed, so with JS off or prefers-reduced-motion the page is whole.
+   ============================================================ */
+
+/* Words wrapped by splitWords() in main.js. Whole words only, with the
+   original spaces kept between them, so lines still wrap naturally and
+   Arabic letters never get split apart. No overflow mask (it would clip
+   Arabic dots): the reveal is opacity, translate and blur. */
+.motionWord {
+  display: inline-block;
+}
+
+/* Card photo layer (::before). --wipe 1 = hidden, 0 = shown; it uncovers
+   from the inline-start edge (the right in RTL). --zoom is the photo's
+   settle scale. The individual `scale` property is used so it composes
+   with the hover zoom already set through `transform`. */
+.solutionCard::before,
+.industriesShowcase__card::before {
+  clip-path: inset(0 0 0 calc(var(--wipe, 0) * 100%));
+  scale: var(--zoom, 1);
+}
+
+html[dir="ltr"] .solutionCard::before,
+html[dir="ltr"] .industriesShowcase__card::before {
+  clip-path: inset(0 calc(var(--wipe, 0) * 100%) 0 0);
+}
+
+/* Process progress line: sits on the amber rail and grows along it.
+   --pf-progress 0 draws nothing, which is also the no-JS look. Vertical on
+   phones, horizontal from 1024px (same geometry as .processFlow::before). */
+.processFlow::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--pf-half);
+  inset-inline-start: calc(var(--pf-half) - calc(1.5px * var(--font-scale)));
+  inline-size: calc(3px * var(--font-scale));
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  transform-origin: 50% 0;
+  transform: scaleY(var(--pf-progress, 0));
+  pointer-events: none;
+}
+
+/* Marker pop: 1 is the resting size; main.js starts it smaller and eases it up. */
+.processFlow__stepNo {
+  scale: var(--pf-pop, 1);
+}
+
+@media (min-width: 1024px) {
+  .processFlow::after {
+    inset-block: auto;
+    inset-block-start: var(--pf-half);
+    inset-inline: var(--pf-half);
+    inline-size: auto;
+    block-size: calc(3px * var(--font-scale));
+    transform-origin: 100% 50%;
+    transform: scaleX(var(--pf-progress, 0));
+  }
+
+  /* The marker is shifted onto the rail with translateX(50%); scale
+     about the point it ends up at so the pop does not slide it sideways. */
+  .processFlow__stepNo {
+    transform-origin: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutionCard::before,
+  .industriesShowcase__card::before {
+    clip-path: none;
+    scale: 1;
+  }
+
+  .processFlow::after {
+    display: none;
+  }
+
+  .processFlow__stepNo {
+    scale: 1;
+  }
+}
