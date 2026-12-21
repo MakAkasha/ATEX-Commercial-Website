@@ -763,6 +763,14 @@ function initContactForm() {
         // Analytics must never block the success flow.
       }
 
+      // Wizard steps that are off screen sit outside the form, so form.reset()
+      // alone would leave their old values in place.
+      const offscreenSteps = steps.filter((step) => !form.contains(step));
+      if (offscreenSteps.length) {
+        const scratch = document.createElement("form");
+        scratch.append(...offscreenSteps);
+        scratch.reset();
+      }
       form.reset();
       if (iti && typeof iti.setCountry === "function") {
         iti.setCountry("sa");
