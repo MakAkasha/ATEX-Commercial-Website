@@ -37,7 +37,7 @@
           <%# Every industry.image in server/data/industries.js is a 1620x1080
               webp under the solutions asset directory. This is the first
               section of the page, so the figure is its LCP element. %>
-          <div class="solutionsPage__heroMedia" aria-hidden="true">
+          <div class="solutionsPage__heroMedia solutionsPage__heroMedia--single" aria-hidden="true">
             <figure class="solutionsPage__heroPrimary">
               <%- picture(industry.image, { alt: industry.title, sizes: imageSizes.solutionsHeroPrimary, loading: 'eager', fetchpriority: 'high', width: 1620, height: 1080 }) %>
             </figure>
@@ -51,7 +51,7 @@
             <div class="solutionsPage__detailBody">
               <div class="solutionsPage__detailHeader">
                 <p class="solutionsPage__detailKicker">تفاصيل القطاع</p>
-                <h3 id="industry-detail-title"><%= industry.title %></h3>
+                <h2 id="industry-detail-title"><%= industry.title %></h2>
               </div>
 
               <div class="solutionsPage__detailMeta">

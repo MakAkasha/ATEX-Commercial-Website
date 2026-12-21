@@ -9088,3 +9088,41 @@ html[dir="ltr"] .industriesShowcase__card::before {
     grid-column: span 2;
   }
 }
+/* === Review 2026-12: SOLUTIONS + SECTORS === */
+/* Arabic labels: no tracking. */
+.solutionsPage__eyebrow,
+.solutionsPage__detailKicker {
+  letter-spacing: 0;
+}
+
+/* Detail title is now an h2 (h1 -> h2 -> h4 order was skipping a level). */
+.solutionsPage__detailBody h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(var(--s-5), 2.7vw, var(--s-6));
+  line-height: 1.4;
+}
+
+/* Last row of the catalog grid: fill the row instead of leaving a gap.
+   Lead card takes 2 of 3 columns, so items 3.. sit in rows of three. */
+@media (min-width: 981px) {
+  .solutionsPage #solutions .grid.grid--cards .solutionCard:last-child:nth-child(3n) {
+    grid-column: span 3;
+    min-height: calc(300px * var(--font-scale));
+  }
+
+  .solutionsPage #solutions .grid.grid--cards .solutionCard:last-child:nth-child(3n + 1):not(:first-child) {
+    grid-column: span 2;
+  }
+}
+
+/* FAQ rows on detail pages: comfortable tap target and clear keyboard focus. */
+.solutionsPage .faq__q {
+  min-height: 44px;
+}
+
+.solutionsPage .faq__q:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
