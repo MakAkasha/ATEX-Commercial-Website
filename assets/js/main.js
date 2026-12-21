@@ -2,6 +2,8 @@
   main.js
 */
 
+import autoAnimate from "@formkit/auto-animate";
+
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DESKTOP_MOTION_MIN_WIDTH = 981;
 
@@ -840,8 +842,21 @@ function initContactForm() {
       return true;
     };
 
+    // Only the current step lives inside the stage, so auto-animate fades the
+    // old step out and the new one in. Field values are read from the stored
+    // element references, so detached steps lose nothing.
+    const stage = document.createElement("div");
+    stage.className = "formSteps__stage";
+    steps[0].before(stage);
+    let stageAnimated = false;
+
     const render = (focus) => {
       steps.forEach((s, idx) => s.classList.toggle("is-active", idx === cur));
+      stage.replaceChildren(steps[cur]);
+      if (!stageAnimated) {
+        stageAnimated = true;
+        autoAnimate(stage, { duration: 260, easing: "ease-out" });
+      }
       dots.forEach((d, idx) => {
         d.classList.toggle("is-active", idx === cur);
         d.classList.toggle("is-done", idx < cur);
@@ -966,7 +981,7 @@ function initGsap() {
   }
 
   // Intro
-  const heroCopyItems = qsa(".hero__copy > *, .solutionsPage__heroCopy > *, .subpage__head > *");
+  const heroCopyItems = qsa(".hero__copy > *, .solutionsPage__heroCopy > *, .subpage__head > *, .nf__content > *");
   const heroScenes = qsa(".hero__scene, .solutionsPage__heroMedia");
   if (heroCopyItems.length) {
     gsap.set(heroCopyItems, { opacity: 0, y: 22 });
