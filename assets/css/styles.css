@@ -9024,3 +9024,56 @@ html[dir="ltr"] .industriesShowcase__card::before {
     scale: 1;
   }
 }
+
+/* === Review 2026-12: CONTACT + SHELL + SITE-WIDE === */
+/* Arabic text never gets uppercase (Latin runs inside keep their own casing). */
+.footer--v2 .footer__label,
+.nf__links-label,
+.blogCard__pill,
+.products-page__flipEyebrow {
+  text-transform: none;
+}
+
+/* Rendered text never below 12px: hints, kickers and decorative arrows. */
+.field__hint,
+.subpage__kicker,
+.topbar__extIcon,
+.nav__extIcon {
+  font-size: calc(15px * var(--font-scale));
+}
+
+/* Desktop footer links get a 40px hit row (gap moved into the row). */
+@media (min-width: 761px) {
+  .footer--v2 .footer__links {
+    gap: 0;
+  }
+  .footer--v2 .footer__link,
+  .footer--v2 .footer__contactBtn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+/* Footer contact popups also open on keyboard focus, not only on click. */
+.footer--v2 .footer__contact:has(:focus-visible) .footer__pop {
+  display: flex;
+}
+
+/* Contact: no-JS note and field error room under the message box. */
+.contactPage__noscript a {
+  color: var(--accent-text-deep);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.contactPage__form .field__error:empty {
+  display: none;
+}
+.formSteps__dots li[aria-current="step"] b {
+  color: var(--navy);
+}
+
+/* Contact card: translucent fill read grey over the navy hero and white below it. Solid white throughout. */
+.subpage--contact .contactPage__formWrap {
+  background: #fff;
+}

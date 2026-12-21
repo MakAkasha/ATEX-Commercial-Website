@@ -60,6 +60,10 @@
               <p class="contactPage__formSubtitle">نرد عليك في نفس يوم العمل.</p>
             </div>
 
+            <noscript>
+              <p class="formNote is-info contactPage__noscript">النموذج يحتاج تفعيل JavaScript. تواصل معنا مباشرة عبر <a href="https://wa.me/966509330008" rel="noopener noreferrer">واتساب</a> أو <a href="mailto:<%= content?.contact?.email || 'info@atex.sa' %>">البريد الإلكتروني</a>.</p>
+              <style>#contactForm { display: none; }</style>
+            </noscript>
             <div aria-live="polite" aria-atomic="true" id="contactFormStatus" class="sr-only"></div>
             <form id="contactForm" class="cta__form contactPage__form" novalidate aria-describedby="contactFormStatus">
               <div class="formSteps__progress">
@@ -94,7 +98,7 @@
                 <div class="field">
                   <label class="field__label" for="contactCommercialRegister">رقم السجل التجاري</label>
                   <input class="field__input" id="contactCommercialRegister" name="commercialRegister"
-                         type="text" placeholder="4030XXXXXX" inputmode="numeric" enterkeyhint="next"
+                         type="text" placeholder="4030XXXXXX" inputmode="numeric" autocomplete="off" enterkeyhint="next"
                          aria-invalid="false" aria-describedby="contactCommercialRegister-hint contactCommercialRegister-error" />
                   <span id="contactCommercialRegister-hint" class="field__hint">رقم مكوّن من 10 أرقام</span>
                   <span id="contactCommercialRegister-error" class="field__error" aria-live="polite"></span>
@@ -124,7 +128,9 @@
                 <div class="field">
                   <label class="field__label" for="contactMessage">تفاصيل المشروع</label>
                   <textarea class="field__input" id="contactMessage" name="message" rows="5" enterkeyhint="send"
+                            aria-invalid="false" aria-describedby="contactMessage-error"
                             placeholder="صف باختصار ما تحتاجه: نوع المبنى، عدد الأجهزة المتوقع، والميزة الرئيسية التي تبحث عنها…"></textarea>
+                  <span id="contactMessage-error" class="field__error" aria-live="polite"></span>
                 </div>
 
                 <p class="formNote is-info" data-contact-note>نرد عليك في نفس يوم العمل.</p>

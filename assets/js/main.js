@@ -164,6 +164,8 @@ function initScrollSpy() {
       const href = (a.getAttribute("href") || "").replace(/\/+$/, "") || "/";
       const isActive = href === "/" ? currentPath === "/" : currentPath === href;
       a.classList.toggle("is-active", isActive);
+      if (isActive) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
   }
 
@@ -568,6 +570,8 @@ function initContactForm() {
 
   const inputs = [nameInput, companyNameInput, commercialRegisterInput, whatsappInput, messageInput].filter(Boolean);
   let resetWizard = () => {};
+  // Returns true when Enter/submit should only advance to the next step.
+  let advanceWizard = () => false;
   const iti =
     whatsappInput && window.intlTelInput
       ? window.intlTelInput(whatsappInput, {
@@ -635,6 +639,8 @@ function initContactForm() {
     el.setAttribute("aria-invalid", "true");
     const s = document.getElementById(el.id + "-error");
     if (s && msg) s.textContent = msg;
+    // Move focus to the field that needs fixing so keyboard and screen reader users land on it.
+    try { el.focus({ preventScroll: false }); } catch { /* noop */ }
   };
 
   const cleanCommercialRegister = (value) => String(value || "").replace(/\s+/g, "").trim();
@@ -723,6 +729,8 @@ function initContactForm() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (submitBtn?.disabled) return;
+    // Enter inside an early step moves on instead of validating the whole form.
+    if (advanceWizard()) return;
 
     const payload = validate();
     if (!payload) return;
@@ -872,6 +880,8 @@ function initContactForm() {
       dots.forEach((d, idx) => {
         d.classList.toggle("is-active", idx === cur);
         d.classList.toggle("is-done", idx < cur);
+        if (idx === cur) d.setAttribute("aria-current", "step");
+        else d.removeAttribute("aria-current");
       });
       if (fill) fill.style.width = (cur / (steps.length - 1)) * 100 + "%";
       const last = cur === steps.length - 1;
@@ -901,6 +911,15 @@ function initContactForm() {
         }
       });
     }
+
+    advanceWizard = () => {
+      if (cur >= steps.length - 1) return false;
+      if (validateStep(cur)) {
+        cur += 1;
+        render(true);
+      }
+      return true;
+    };
 
     resetWizard = () => {
       cur = 0;
