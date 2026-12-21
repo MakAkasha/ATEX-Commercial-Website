@@ -20,7 +20,7 @@
           <h1 class="subpage__title"><%= post.title %></h1>
           <div class="blogPostHeadMeta">
             <% if (post.formattedDate) { %>
-              <time class="subpage__meta" datetime="<%= post.isoPublished || '' %>" dir="ltr"><%= post.formattedDate %></time>
+              <time class="subpage__meta" datetime="<%= post.isoPublished || '' %>"><%= post.formattedDate %></time>
             <% } else if (post.created_at) { %>
               <div class="subpage__meta" dir="ltr"><%= post.created_at %></div>
             <% } %>
@@ -102,7 +102,7 @@
                       <%# Same .blogCard__media fixed-height box as blog-list.ejs,
                           in a 3/2/1-column grid — see IMAGE_SIZES.blogRelatedCover. %>
                       <% if (rp.cover_image) { %>
-                        <%- picture(rp.cover_image, { alt: rp.title, sizes: imageSizes.blogRelatedCover }) %>
+                        <%- picture(rp.cover_image, { alt: "", sizes: imageSizes.blogRelatedCover }) %>
                       <% } else { %>
                         <div class="blogCard__mediaFallback">ATEX</div>
                       <% } %>
@@ -114,7 +114,7 @@
                         <% } else { %>
                           <span class="blogCard__pill">Insight</span>
                         <% } %>
-                        <% if (rp.formattedDate) { %><time dir="ltr"><%= rp.formattedDate %></time><% } %>
+                        <% if (rp.formattedDate) { %><time><%= rp.formattedDate %></time><% } %>
                       </div>
                       <h3 class="blogCard__title"><%= rp.title %></h3>
                       <p class="blogCard__desc"><%= rp.excerpt %></p>

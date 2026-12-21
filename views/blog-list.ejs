@@ -68,10 +68,10 @@
                       <% if (p.readingTime) { %>
                         <span class="blogReadingTime"><%- icon('clock') %> <%= p.readingTime %> د</span>
                       <% } %>
-                      <% if (p.formattedDate) { %><time dir="ltr" datetime="<%= p.isoPublished || '' %>"><%= p.formattedDate %></time><% } %>
+                      <% if (p.formattedDate) { %><time datetime="<%= p.isoPublished || '' %>"><%= p.formattedDate %></time><% } %>
                     </div>
                   </div>
-                  <h3 class="blogCard__title"><%= p.title %></h3>
+                  <h2 class="blogCard__title"><%= p.title %></h2>
                   <p class="blogCard__desc"><%= p.excerpt %></p>
                   <% if (p.tags && p.tags.length > 1) { %>
                     <div class="blogTagChips">

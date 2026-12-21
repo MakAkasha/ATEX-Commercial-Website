@@ -9024,3 +9024,89 @@ html[dir="ltr"] .industriesShowcase__card::before {
     scale: 1;
   }
 }
+
+/* === Review 2026-12: BLOG + PRODUCTS === */
+/* Arabic pills: no tracking, no uppercase. */
+.blogCard__pill,
+.blogPostHeadMeta__pill {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.blogCard__mediaFallback { letter-spacing: 0; }
+
+/* Contrast: muted meta text was ~3.7:1, now above AA. */
+.blogReadingTime,
+.blogCard__metaRight { color: rgba(11, 31, 42, 0.74); }
+.breadcrumbNav__list { color: rgba(11, 31, 42, 0.72); }
+.breadcrumbNav__item--current { color: rgba(11, 31, 42, 0.72); }
+.blogShare__label,
+.blogPostFooter__note { color: rgba(11, 31, 42, 0.74); }
+.blogPostContent figure figcaption { color: rgba(11, 31, 42, 0.72); }
+
+/* Breadcrumb separator: logical spacing (was margin-left). */
+.breadcrumbNav__item + .breadcrumbNav__item::before {
+  margin-left: 0;
+  margin-inline-end: var(--s-1);
+}
+
+/* Share buttons: 44px targets and a visible keyboard focus ring. */
+.blogShare__btn {
+  min-height: 44px;
+  justify-content: center;
+}
+.blogShare__btn:focus-visible,
+.breadcrumbNav__item a:focus-visible {
+  outline: calc(3px * var(--font-scale)) solid var(--navy);
+  outline-offset: calc(2px * var(--font-scale));
+  border-radius: var(--radius-pill);
+}
+
+/* Blog cards: "read" button sits at the bottom edge so cards in a row line up. */
+.blogCard > a { grid-template-rows: auto 1fr; }
+.blogCard__body {
+  display: flex;
+  flex-direction: column;
+  align-content: normal;
+}
+.blogCard__footer { margin-top: auto; padding-top: var(--s-2); }
+@media (min-width: 981px) {
+  .blogGrid .blogCard:first-child > a { grid-template-rows: 1fr; }
+}
+
+/* Article body: larger Arabic text and a slightly wider column on tablet/desktop. */
+@media (min-width: 769px) {
+  .blogPostContent { max-width: min(calc(900px * var(--font-scale)), 100%); }
+  .blogPostContent p,
+  .blogPostContent li {
+    font-size: calc(21px * var(--font-scale));
+    line-height: 1.9;
+  }
+  .blogPostContent > p:first-of-type {
+    font-size: calc(23px * var(--font-scale));
+    line-height: 1.85;
+  }
+}
+
+/* Products: the section rule zeroed the side padding, so cards touched the screen edge on phones. */
+.products-page__gridsec {
+  padding-inline: clamp(18px, 4vw, 48px);
+}
+.products-page__expand { min-height: 44px; }
+
+/* Flip-card back: no tracking/uppercase on Arabic; nothing in the column may shrink to nothing. */
+.products-page__flipEyebrow { letter-spacing: 0; text-transform: none; }
+.products-page h3.products-page__flipTitle,
+.products-page__flipSku,
+.products-page__flipEyebrow { flex-shrink: 0; }
+@media (max-width: 768px) {
+  .products-page__flipBack { padding: 14px 12px; gap: 5px; }
+  .products-page h3.products-page__flipTitle { font-size: 15px; line-height: 1.35; }
+  .products-page__flipEyebrow { font-size: 11px; }
+  .products-page__flipSku { font-size: 11px; padding: 2px 8px; }
+  .products-page__flipDivider { margin: 2px 0; }
+  .products-page__flipDesc { font-size: 12.5px; line-height: 1.6; -webkit-line-clamp: 2; }
+  .products-page__flipWatermark { font-size: 28px; }
+}
+
+/* Card dates: keep on one line. */
+.blogCard__meta time { white-space: nowrap; }
