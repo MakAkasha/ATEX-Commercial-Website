@@ -3605,11 +3605,12 @@ body.nav-open .nav__toggleLines::after {
   letter-spacing: 0.1em;
 }
 
+/* The detail title is an h2 now; the in-block labels (previously h4, moved to
+   h3 so the outline has no skipped level) keep the plain browser h4 look. */
 .solutionsPage__detailBody h3 {
-  margin: 0;
-  color: var(--navy);
-  font-size: clamp(var(--s-5), 2.7vw, var(--s-6));
-  line-height: 1.28;
+  margin: 1.33em 0;
+  font-size: 1em;
+  line-height: inherit;
 }
 
 .solutionsPage__detailBody {
@@ -3656,8 +3657,9 @@ body.nav-open .nav__toggleLines::after {
   box-shadow: 0 calc(10px * var(--font-scale)) var(--s-5) rgba(0, 0, 0, 0.04);
 }
 
-.solutionsPage__detailMeta h4 {
+.solutionsPage__detailMeta h3 {
   margin: 0 0 calc(10px * var(--font-scale));
+  line-height: inherit;
   font-size: var(--s-4);
   color: var(--navy);
 }

@@ -74,7 +74,7 @@
               <% if (Array.isArray(solution.benefits) && solution.benefits.length) { %>
                 <div class="solutionsPage__detailMeta">
                   <section class="solutionsPage__metaBlock subpage__fullCol">
-                    <h4>القيمة المضافة</h4>
+                    <h3>القيمة المضافة</h3>
                     <div class="solutionsPage__useCases">
                       <% solution.benefits.forEach(function(item){ %>
                         <span><%= item %></span>
@@ -86,7 +86,7 @@
 
               <div class="solutionsPage__detailMeta">
                 <section class="solutionsPage__metaBlock">
-                  <h4>القدرات الأساسية</h4>
+                  <h3>القدرات الأساسية</h3>
                   <ul>
                     <% (solution.features || []).forEach(function(f){ %>
                       <li><%= f %></li>
@@ -95,7 +95,7 @@
                 </section>
 
                 <section class="solutionsPage__metaBlock">
-                  <h4>حالات استخدام مناسبة</h4>
+                  <h3>حالات استخدام مناسبة</h3>
                   <div class="solutionsPage__useCases">
                     <% (solution.useCases || []).forEach(function(u){ %>
                       <span><%= u %></span>
@@ -108,13 +108,13 @@
                 <div class="solutionsPage__detailMeta">
                   <% if (solution.pageGoal) { %>
                     <section class="solutionsPage__metaBlock">
-                      <h4>هدف الحل</h4>
+                      <h3>هدف الحل</h3>
                       <p class="solutionsPage__detailText"><%= solution.pageGoal %></p>
                     </section>
                   <% } %>
                   <% if (solution.longIntro) { %>
                     <section class="solutionsPage__metaBlock">
-                      <h4>نظرة أوسع</h4>
+                      <h3>نظرة أوسع</h3>
                       <p class="solutionsPage__detailText"><%= solution.longIntro %></p>
                     </section>
                   <% } %>
@@ -123,7 +123,7 @@
 
               <% if (Array.isArray(solution.faqs) && solution.faqs.length) { %>
                 <section class="solutionsPage__metaBlock subpage__fullCol">
-                  <h4>أسئلة شائعة</h4>
+                  <h3>أسئلة شائعة</h3>
                   <div class="faq" role="list">
                     <% solution.faqs.forEach(function(item, idx){ %>
                       <div class="faq__item" role="listitem">

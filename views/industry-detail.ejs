@@ -56,7 +56,7 @@
 
               <div class="solutionsPage__detailMeta">
                 <section class="solutionsPage__metaBlock">
-                  <h4>تحديات القطاع</h4>
+                  <h3>تحديات القطاع</h3>
                   <ul>
                     <% (industry.challenges || []).forEach(function(item){ %>
                       <li><%= item %></li>
@@ -65,7 +65,7 @@
                 </section>
 
                 <section class="solutionsPage__metaBlock">
-                  <h4>الحلول الموصى بها</h4>
+                  <h3>الحلول الموصى بها</h3>
                   <ul>
                     <% (industry.solutions || []).forEach(function(item){ %>
                       <li><%= item %></li>
@@ -76,7 +76,7 @@
 
               <% if (Array.isArray(industry.faqs) && industry.faqs.length) { %>
                   <section class="solutionsPage__metaBlock subpage__fullCol">
-                    <h4>الأسئلة الشائعة</h4>
+                    <h3>الأسئلة الشائعة</h3>
                     <div class="faq" role="list">
                       <% industry.faqs.forEach(function(item, idx){ %>
                         <div class="faq__item" role="listitem">

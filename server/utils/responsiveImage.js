@@ -247,6 +247,71 @@ function resolveDiskPath(webPath, roots) {
   return null;
 }
 
+/**
+ * Reads the pixel size of a JPEG, PNG or WebP straight from its header, so
+ * <img width height> can be filled in at render time without an image library
+ * and without an async step. Returns null for anything else (SVG, AVIF, GIF,
+ * truncated or unreadable files); the caller then simply omits the attributes.
+ *
+ * @param {string} abs absolute file path
+ * @returns {{width: number, height: number}|null}
+ */
+function readImageSize(abs) {
+  let fd;
+  try {
+    fd = fs.openSync(abs, "r");
+    const head = Buffer.alloc(32);
+    const n = fs.readSync(fd, head, 0, 32, 0);
+    if (n < 12) return null;
+
+    if (head.toString("latin1", 1, 4) === "PNG") {
+      return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
+    }
+
+    if (head.toString("latin1", 0, 4) === "RIFF" && head.toString("latin1", 8, 12) === "WEBP") {
+      const kind = head.toString("latin1", 12, 16);
+      if (kind === "VP8X") {
+        return { width: 1 + head.readUIntLE(24, 3), height: 1 + head.readUIntLE(27, 3) };
+      }
+      if (kind === "VP8 ") {
+        return { width: head.readUInt16LE(26) & 0x3fff, height: head.readUInt16LE(28) & 0x3fff };
+      }
+      if (kind === "VP8L") {
+        const bits = head.readUInt32LE(21);
+        return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+      }
+      return null;
+    }
+
+    if (head[0] === 0xff && head[1] === 0xd8) {
+      // Walk the JPEG segments to the first start-of-frame marker.
+      const size = fs.fstatSync(fd).size;
+      const seg = Buffer.alloc(9);
+      let pos = 2;
+      while (pos + 9 < size) {
+        fs.readSync(fd, seg, 0, 9, pos);
+        if (seg[0] !== 0xff) return null;
+        const marker = seg[1];
+        if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+          return { width: seg.readUInt16BE(7), height: seg.readUInt16BE(5) };
+        }
+        pos += 2 + seg.readUInt16BE(2);
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        fs.closeSync(fd);
+      } catch {
+        // Nothing useful to do about a failed close.
+      }
+    }
+  }
+}
+
 function fileExists(abs) {
   try {
     return fs.statSync(abs).isFile();
@@ -313,6 +378,26 @@ function createResponsiveImage({ roots, ttlMs = DEFAULT_TTL_MS }) {
   // CACHING note at the top of this file.
   const cacheHolder = memoize(() => new Map(), ttlMs);
 
+  // Same whole-cache TTL trick as the candidate cache above.
+  const sizeCacheHolder = memoize(() => new Map(), ttlMs);
+
+  /**
+   * Intrinsic pixel size of a web-facing image, or null when it is not a file
+   * this app serves or its format is not readable.
+   *
+   * @param {string} webPath
+   * @returns {{width: number, height: number}|null}
+   */
+  function imageSize(webPath) {
+    const cache = sizeCacheHolder();
+    if (cache.has(webPath)) return cache.get(webPath);
+    const abs = resolveDiskPath(webPath, normalisedRoots);
+    const found = abs ? readImageSize(abs) : null;
+    const size = found && found.width > 0 && found.height > 0 ? found : null;
+    cache.set(webPath, size);
+    return size;
+  }
+
   function candidates(webPath) {
     if (!webPath) return { src: "", sources: [] };
     const cache = cacheHolder();
@@ -349,8 +434,16 @@ function createResponsiveImage({ roots, ttlMs = DEFAULT_TTL_MS }) {
 
     const attrs = [`src="${escapeAttr(src)}"`, `alt="${escapeAttr(opts.alt || "")}"`];
     if (opts.className) attrs.push(`class="${escapeAttr(opts.className)}"`);
-    if (opts.width != null) attrs.push(`width="${escapeAttr(opts.width)}"`);
-    if (opts.height != null) attrs.push(`height="${escapeAttr(opts.height)}"`);
+    // Explicit width/height win. Otherwise fall back to the file's own size so
+    // the browser can reserve the box before the image arrives.
+    let width = opts.width;
+    let height = opts.height;
+    if (width == null && height == null) {
+      const size = imageSize(src);
+      if (size) ({ width, height } = size);
+    }
+    if (width != null) attrs.push(`width="${escapeAttr(width)}"`);
+    if (height != null) attrs.push(`height="${escapeAttr(height)}"`);
     if (sources.length && opts.sizes) attrs.push(`sizes="${escapeAttr(opts.sizes)}"`);
     attrs.push(`loading="${escapeAttr(opts.loading || "lazy")}"`);
     attrs.push(`decoding="${escapeAttr(opts.decoding || "async")}"`);
@@ -387,7 +480,7 @@ function createResponsiveImage({ roots, ttlMs = DEFAULT_TTL_MS }) {
     return { href: src, type: sources[0].type, imagesrcset: sources[0].srcset, imagesizes: sizes || null };
   }
 
-  return { picture, preload, candidates, bustCache: cacheHolder.bust };
+  return { picture, preload, candidates, imageSize, bustCache: cacheHolder.bust };
 }
 
 module.exports = {
@@ -398,4 +491,5 @@ module.exports = {
   createResponsiveImage,
   escapeAttr,
   resolveDiskPath,
+  readImageSize,
 };

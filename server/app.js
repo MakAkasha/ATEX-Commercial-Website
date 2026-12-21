@@ -1,3 +1,4 @@
+const fs = require("fs");
 const path = require("path");
 const express = require("express");
 const session = require("express-session");
@@ -216,9 +217,31 @@ const loadSitemapData = memoize(() => {
   const solutionSlugs = getSolutions().map((s) => s.slug);
   const industrySlugs = getIndustries().map((i) => i.slug);
   const recLandingSlugs = getRecLandings().map((p) => p.slug);
-  const posts = db.prepare("SELECT slug, updated_at FROM posts WHERE published = 1").all();
+  const posts = db.prepare("SELECT slug, created_at, updated_at FROM posts WHERE published = 1 ORDER BY created_at DESC").all();
   return { solutionSlugs, industrySlugs, recLandingSlugs, posts };
 }, SITEMAP_TTL_MS);
+
+// <lastmod> for pages whose content lives in source files rather than the DB:
+// the newest modification time among the files that make the page, as a
+// YYYY-MM-DD date. Honest rather than "now": a file that has not changed keeps
+// its date, so crawlers can skip the page.
+const lastmodOf = (...relPaths) => {
+  let newest = 0;
+  for (const rel of relPaths) {
+    try {
+      newest = Math.max(newest, fs.statSync(path.join(ROOT_DIR, rel)).mtimeMs);
+    } catch {
+      // A missing file simply contributes nothing.
+    }
+  }
+  return newest ? new Date(newest).toISOString().slice(0, 10) : "";
+};
+
+const dbTimeToIso = (value) => {
+  if (!value) return "";
+  const d = new Date(String(value).replace(" ", "T") + "Z");
+  return isNaN(d) ? "" : d.toISOString();
+};
 
 // Sitemap.xml generator
 app.get("/sitemap.xml", (req, res) => {
@@ -226,15 +249,20 @@ app.get("/sitemap.xml", (req, res) => {
     const baseUrl = SITE_ORIGIN;
     const { solutionSlugs, industrySlugs, recLandingSlugs, posts } = loadSitemapData();
 
+    const homeMod = lastmodOf("views/home.ejs", "server/homeSchema.js");
+    const solutionsMod = lastmodOf("server/data/solutions.js");
+    const industriesMod = lastmodOf("server/data/industries.js");
+    const newestPost = posts.map((p) => dbTimeToIso(p.updated_at || p.created_at)).sort().pop() || "";
+
     const staticUrls = [
-      { loc: `${baseUrl}/`, priority: "1.0", changefreq: "daily" },
-      { loc: `${baseUrl}/solutions`, priority: "0.9", changefreq: "weekly" },
-      { loc: `${baseUrl}/products`, priority: "0.8", changefreq: "weekly" },
-      { loc: `${baseUrl}/contact-us`, priority: "0.8", changefreq: "monthly" },
-      { loc: `${baseUrl}/privacy`, priority: "0.5", changefreq: "monthly" },
-      { loc: `${baseUrl}/terms`, priority: "0.5", changefreq: "monthly" },
-      { loc: `${baseUrl}/blog`, priority: "0.9", changefreq: "daily" },
-      { loc: `${baseUrl}/industries`, priority: "0.8", changefreq: "monthly" },
+      { loc: `${baseUrl}/`, priority: "1.0", changefreq: "daily", lastmod: homeMod },
+      { loc: `${baseUrl}/solutions`, priority: "0.9", changefreq: "weekly", lastmod: solutionsMod },
+      { loc: `${baseUrl}/products`, priority: "0.8", changefreq: "weekly", lastmod: lastmodOf("server/data/productsPage.js", "server/data/catalog-products.json") },
+      { loc: `${baseUrl}/contact-us`, priority: "0.8", changefreq: "monthly", lastmod: lastmodOf("views/contact-us.ejs") },
+      { loc: `${baseUrl}/privacy`, priority: "0.5", changefreq: "monthly", lastmod: lastmodOf("views/privacy.ejs") },
+      { loc: `${baseUrl}/terms`, priority: "0.5", changefreq: "monthly", lastmod: lastmodOf("views/terms.ejs") },
+      { loc: `${baseUrl}/blog`, priority: "0.9", changefreq: "daily", lastmod: newestPost },
+      { loc: `${baseUrl}/industries`, priority: "0.8", changefreq: "monthly", lastmod: industriesMod },
       // Campaign landing pages. They carry no nav link by design, so the
       // sitemap plus one contextual inbound link each (from the smart-home
       // solution and the residential industry pages) is their whole discovery
@@ -243,6 +271,7 @@ app.get("/sitemap.xml", (req, res) => {
         loc: `${baseUrl}/rec/${slug}`,
         priority: "0.8",
         changefreq: "monthly",
+        lastmod: lastmodOf(`server/data/recLandings/${slug}.js`, "server/data/recLandings/shared.js"),
       })),
     ];
 
@@ -251,19 +280,21 @@ app.get("/sitemap.xml", (req, res) => {
       loc: `${baseUrl}/solutions/${slug}`,
       priority: "0.8",
       changefreq: "weekly",
+      lastmod: solutionsMod,
     }));
 
     const industryUrls = industrySlugs.map(slug => ({
       loc: `${baseUrl}/industries/${slug}`,
       priority: "0.8",
       changefreq: "weekly",
+      lastmod: industriesMod,
     }));
 
     const postUrls = posts.map(p => ({
       loc: `${baseUrl}/blog/${p.slug}`,
       priority: "0.7",
       changefreq: "weekly",
-      lastmod: p.updated_at ? new Date(p.updated_at.replace(' ', 'T') + 'Z').toISOString() : new Date().toISOString()
+      lastmod: dbTimeToIso(p.updated_at || p.created_at),
     }));
 
     const allUrls = [...staticUrls, ...solutionUrls, ...industryUrls, ...postUrls];
@@ -271,8 +302,8 @@ app.get("/sitemap.xml", (req, res) => {
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls.map(url => `  <url>
-    <loc>${url.loc}</loc>
-    ${url.lastmod ? `<lastmod>${url.lastmod}</lastmod>` : ''}
+    <loc>${url.loc}</loc>${url.lastmod ? `
+    <lastmod>${url.lastmod}</lastmod>` : ''}
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`).join('\n')}
@@ -530,7 +561,7 @@ app.use("/uploads", express.static(UPLOADS_DIR, { maxAge: "30d" }));
 // exist before naming them in a srcset. Wired here rather than next to the
 // other app.locals at the top of the file because UPLOADS_DIR is only settled
 // at this point.
-const { picture, preload } = createResponsiveImage({
+const { picture, preload, imageSize } = createResponsiveImage({
   roots: [
     { prefix: "/assets/", dir: path.join(ROOT_DIR, "assets") },
     { prefix: "/uploads/", dir: UPLOADS_DIR },
@@ -539,6 +570,8 @@ const { picture, preload } = createResponsiveImage({
 app.locals.picture = picture;
 app.locals.imagePreload = preload;
 app.locals.imageSizes = IMAGE_SIZES;
+app.locals.imageSize = imageSize;
+app.locals.siteOrigin = SITE_ORIGIN;
 // Self-hosted TinyMCE for the admin blog editor (admin/admin.html loads
 // /vendor/tinymce/tinymce.min.js; admin/admin.js pins base_url to this prefix,
 // so the skin, theme, model, icon and plugin files resolve here too).

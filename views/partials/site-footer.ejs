@@ -34,7 +34,7 @@
     <!-- Link columns -->
     <div class="footer__grid">
       <nav class="footer__col" aria-label="روابط سريعة">
-        <h4 class="footer__label">روابط سريعة</h4>
+        <h3 class="footer__label">روابط سريعة</h3>
         <div class="footer__links">
           <a class="footer__link" href="/">الصفحة الرئيسية</a>
           <a class="footer__link" href="/solutions">الحلول والخدمات</a>
@@ -45,7 +45,7 @@
       </nav>
 
       <nav class="footer__col" aria-label="القطاعات">
-        <h4 class="footer__label">القطاعات</h4>
+        <h3 class="footer__label">القطاعات</h3>
         <div class="footer__links">
           <% (typeof footerIndustries !== 'undefined' ? footerIndustries : []).forEach(function (industry) { %>
             <a class="footer__link" href="/industries/<%= industry.slug %>"><%= industry.title %></a>
@@ -54,7 +54,7 @@
       </nav>
 
       <div class="footer__col">
-        <h4 class="footer__label">الدعم والتواصل</h4>
+        <h3 class="footer__label">الدعم والتواصل</h3>
         <div class="footer__links">
           <button class="footer__link footer__link--soon" type="button" aria-disabled="true" aria-label="منصة الدعم الفني، قريباً" title="قريباً">منصة الدعم الفني <span class="footer__soon" aria-hidden="true">قريباً</span></button>
           <a class="footer__link" href="mailto:<%= __email %>">إرسال بريد إلكتروني</a>
@@ -76,7 +76,7 @@
       </div>
 
       <nav class="footer__col" aria-label="روابط قانونية">
-        <h4 class="footer__label">قانوني</h4>
+        <h3 class="footer__label">قانوني</h3>
         <div class="footer__links">
           <a class="footer__link" href="/privacy">سياسة الخصوصية</a>
           <a class="footer__link" href="/terms">الشروط والأحكام</a>
@@ -84,7 +84,7 @@
       </nav>
 
       <div class="footer__col footer__col--address">
-        <h4 class="footer__label">العنوان</h4>
+        <h3 class="footer__label">العنوان</h3>
         <div class="footer__links">
           <a class="footer__link footer__meta" href="https://maps.app.goo.gl/af16bc1sXjSTwoMy6" target="_blank" rel="noopener noreferrer">مليباري سنتر للأعمال، طريق ساري، الفيصلية، جدة 23442</a>
           <span class="footer__meta">شركة إيه تي إي إكس التجارية<br /><bdi dir="ltr" lang="en">ATEX Company Commercial</bdi></span>

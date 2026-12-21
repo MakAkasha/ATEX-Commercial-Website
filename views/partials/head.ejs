@@ -16,8 +16,16 @@
 
 <!-- Open Graph / Facebook -->
 <%
-  const __ogImage = meta?.ogImage || '/assets/solutions/smart-building.webp';
+  // Social crawlers need an absolute URL. Page code mostly passes one already;
+  // the default, admin overrides and the static pages pass a bare path.
+  const __origin = (typeof siteOrigin !== 'undefined' && siteOrigin) ? siteOrigin : 'https://atex.sa';
+  const __ogRaw = meta?.ogImage || '/assets/solutions/smart-building.webp';
+  const __ogImage = /^https?:\/\//i.test(__ogRaw) ? __ogRaw : new URL(__ogRaw, __origin).toString();
   const __ogImageType = __ogImage.match(/\.(png|gif|webp)$/i) ? 'image/' + __ogImage.match(/\.(png|gif|webp)$/i)[1].toLowerCase() : 'image/jpeg';
+  // Real pixel size when the file is ours and readable; omitted otherwise
+  // rather than claiming a size the file does not have.
+  const __ogPath = __ogImage.startsWith(__origin) ? __ogImage.slice(__origin.length) : null;
+  const __ogSize = (__ogPath && typeof imageSize === 'function') ? imageSize(__ogPath.split('?')[0]) : null;
 %>
 <meta property="og:type" content="<%= meta?.ogType || 'website' %>" />
 <meta property="og:url" content="<%= meta?.canonical || '' %>" />
@@ -26,8 +34,10 @@
 <meta property="og:image" content="<%= __ogImage %>" />
 <meta property="og:image:secure_url" content="<%= __ogImage %>" />
 <meta property="og:image:type" content="<%= __ogImageType %>" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<% if (__ogSize) { %>
+<meta property="og:image:width" content="<%= __ogSize.width %>" />
+<meta property="og:image:height" content="<%= __ogSize.height %>" />
+<% } %>
 <meta property="og:image:alt" content="<%= meta?.ogImageAlt || 'أتكس - حلول إنترنت الأشياء' %>" />
 <meta property="og:site_name" content="ATEX" />
 <meta property="og:locale" content="ar_SA" />

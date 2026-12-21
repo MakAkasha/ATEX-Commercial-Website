@@ -97,10 +97,26 @@ function absoluteUrl(pathname = "/") {
   return new URL(pathname, SITE_ORIGIN).toString();
 }
 
+// The canonical is the path alone. Query strings (utm_*, gclid, ?page=) never
+// change what the page shows, so keeping them would hand search engines a new
+// "canonical" for every tracked link.
 function withMeta(req, meta) {
   return {
     ...meta,
-    canonical: meta?.canonical || absoluteUrl(req.originalUrl || "/"),
+    canonical: meta?.canonical || absoluteUrl(req.path || "/"),
+  };
+}
+
+// Shared publisher/provider node. Same @id as the LocalBusiness node on the home
+// page, and a raster logo: Google does not accept SVG for publisher logos.
+function organizationRef(extra = {}) {
+  return {
+    "@type": "Organization",
+    "@id": `${absoluteUrl("/")}#organization`,
+    "name": "ATEX",
+    "url": absoluteUrl("/"),
+    "logo": { "@type": "ImageObject", "url": absoluteUrl("/assets/favicon-512.png"), "width": 512, "height": 512 },
+    ...extra,
   };
 }
 
@@ -132,6 +148,21 @@ function toISODate(dateStr) {
 // Demote in-content <h1> to <h2> so the page title (.subpage__title) stays the sole H1.
 function demoteContentH1(html) {
   return (html || "").replace(/<(\/?)h1(\s[^>]*)?>/gi, "<$1h2$2>");
+}
+
+// Gives in-article <img> tags the file's own width/height (when the file is one
+// we serve and can read), so the text below them does not jump as they load.
+// Tags that already declare a size, or point somewhere else, are left alone.
+// The stylesheet sets `height: auto` on article images, so the attributes only
+// reserve the aspect ratio.
+function addImageDimensions(html, imageSize) {
+  if (typeof imageSize !== "function") return html;
+  return String(html || "").replace(/<img\b[^>]*>/gi, (tag) => {
+    if (/\s(width|height)\s*=/i.test(tag)) return tag;
+    const src = (tag.match(/\ssrc\s*=\s*"([^"]+)"/i) || [])[1];
+    const size = src && imageSize(src.replace(/&amp;/g, "&"));
+    return size ? tag.replace(/^<img\b/i, `<img width="${size.width}" height="${size.height}"`) : tag;
+  });
 }
 
 function processPost(post) {
@@ -187,9 +218,11 @@ router.get("/", (req, res) => {
         "url": siteUrl,
         "logo": {
           "@type": "ImageObject",
-          "url": absoluteUrl("/assets/ATEX-logo.svg")
+          "url": absoluteUrl("/assets/favicon-512.png"),
+          "width": 512,
+          "height": 512
         },
-        "image": absoluteUrl("/assets/ATEX-logo.svg"),
+        "image": absoluteUrl("/assets/favicon-512.png"),
         "description": "ATEX (أتكس) مزود سعودي لحلول إنترنت الأشياء: المنازل الذكية، الفنادق الذكية، المكاتب الذكية، المباني الذكية، إضاءة الواجهات الخارجية للمباني، نظام المكنسة المركزية، حلول شحن السيارات الكهربائية، الأنظمة الأمنية التقنية، أنظمة تقنية المعلومات. Smart Homes, Smart Hotels, Smart Offices, Smart Buildings, Building Exterior Lighting, Central Vacuum System, Electric Vehicle Charging, Security Systems, IT Systems",
         "address": {
           "@type": "PostalAddress",
@@ -335,11 +368,7 @@ router.get("/blog", (req, res) => {
         "description": "مقالات وأفضل الممارسات في حلول إنترنت الأشياء داخل المملكة العربية السعودية.",
         "url": blogUrl,
         "inLanguage": "ar-SA",
-        "publisher": {
-          "@type": "Organization",
-          "name": "ATEX",
-          "logo": { "@type": "ImageObject", "url": absoluteUrl("/assets/ATEX-logo.svg") },
-        },
+        "publisher": organizationRef(),
       },
     ],
   };
@@ -379,7 +408,7 @@ router.get("/blog/:slug", (req, res) => {
   const post = processPost({
     ...rawPost,
     // Defense-in-depth: re-sanitize at render time in case DB row was tampered or pre-dates input sanitization.
-    content_html: sanitizePostHtml(rawPost.content_html),
+    content_html: addImageDimensions(sanitizePostHtml(rawPost.content_html), req.app.locals.imageSize),
   });
 
   // Related posts: prefer tag overlap, fallback to latest
@@ -444,12 +473,8 @@ router.get("/blog/:slug", (req, res) => {
         "inLanguage": "ar-SA",
         ...(post.isoPublished ? { "datePublished": post.isoPublished } : {}),
         ...(post.isoModified ? { "dateModified": post.isoModified } : {}),
-        "author": { "@type": "Organization", "name": "أتكس", "url": siteUrl },
-        "publisher": {
-          "@type": "Organization",
-          "name": "أتكس",
-          "logo": { "@type": "ImageObject", "url": absoluteUrl("/assets/ATEX-logo.svg") },
-        },
+        "author": { "@type": "Organization", "@id": `${siteUrl}#organization`, "name": "ATEX", "url": siteUrl },
+        "publisher": organizationRef(),
         "isPartOf": { "@type": "Blog", "url": absoluteUrl("/blog") },
         ...(post.tags.length ? { "keywords": post.tags.join(", ") } : {}),
         ...(wordCount > 0 ? { "wordCount": wordCount } : {}),
@@ -595,11 +620,7 @@ router.get("/solutions/:slug", (req, res) => {
         "description": solution.details || solution.summary,
         "url": pageUrl,
         "image": solutionImage,
-        "provider": {
-          "@type": "Organization",
-          "name": "ATEX",
-          "url": siteUrl,
-        },
+        "provider": organizationRef(),
         "areaServed": {
           "@type": "Country",
           "name": "Saudi Arabia",
@@ -954,12 +975,7 @@ const RENDER_LANDING = (page) => (req, res) => {
         serviceType: page.englishTitle,
         areaServed: "SA",
         audience: { "@type": "Audience", audienceType: page.audienceLabel },
-        provider: {
-          "@type": "Organization",
-          name: "ATEX",
-          url: siteUrl,
-          telephone: `+${page.wa.number}`,
-        },
+        provider: organizationRef({ telephone: `+${page.wa.number}` }),
         // No Product/Offer markup on the cards: these are custom-quote items
         // with no price rendered on the page, and Offer without a visible price
         // is a structured-data policy violation, not just an ineligible result.
@@ -1052,10 +1068,10 @@ router.get("/rec/:slug", (req, res) => {
     content,
     page,
     ...baseRenderData(req),
-    meta: {
+    meta: withMeta(req, {
       title: `ATEX | ${page.title}`,
       description: page.title,
-    },
+    }),
   });
 });
 
