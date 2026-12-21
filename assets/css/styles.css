@@ -9202,8 +9202,8 @@ html[dir="ltr"] .industriesShowcase__card::before {
 @media (max-width: 768px) {
   .products-page__flipBack { padding: 14px 12px; gap: 5px; }
   .products-page h3.products-page__flipTitle { font-size: 15px; line-height: 1.35; }
-  .products-page__flipEyebrow { font-size: 11px; }
-  .products-page__flipSku { font-size: 11px; padding: 2px 8px; }
+  .products-page__flipEyebrow { font-size: 12px; }
+  .products-page__flipSku { font-size: 12px; padding: 2px 8px; }
   .products-page__flipDivider { margin: 2px 0; }
   .products-page__flipDesc { font-size: 12.5px; line-height: 1.6; -webkit-line-clamp: 2; }
   .products-page__flipWatermark { font-size: 28px; }
