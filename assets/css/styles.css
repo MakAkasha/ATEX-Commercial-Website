@@ -9024,3 +9024,67 @@ html[dir="ltr"] .industriesShowcase__card::before {
     scale: 1;
   }
 }
+
+/* === Review 2026-12: HOME === */
+
+/* Hero ghost button: the 2026-12 UI refresh gave every .btn--ghost a near-white
+   fill, which left this white-on-video label unreadable (about 1:1). Glass fill
+   over the video instead, white label, same shape as before. */
+.btn.btn--ghost.heroVideo__ghostBtn {
+  background: rgba(0, 43, 68, 0.38);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(calc(6px * var(--font-scale)));
+  backdrop-filter: blur(calc(6px * var(--font-scale)));
+}
+
+.btn.btn--ghost.heroVideo__ghostBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Testimonial quote mark: `.quoteCard > *` (position: relative) was declared
+   after the mark's own absolute positioning and won, so the mark sat in the
+   flow and pushed every card about 90px taller with an empty band on top. */
+.quoteCard > .quoteCard__mark {
+  position: absolute;
+}
+
+/* Process steps: weight 300 at 12.75px read as washed-out grey on the pale
+   cards. Regular weight, same colour. */
+.processFlow__desc {
+  font-weight: 400;
+}
+
+/* Overview scene on one-column layouts: its pieces are pinned to the section
+   edges, so at tablet width they drifted apart with a hole in the middle. Keep
+   the scene at a phone-plus width and centre it. */
+@media (max-width: 980px) {
+  .hero__scene {
+    inline-size: 100%;
+    max-inline-size: calc(560px * var(--font-scale));
+    margin-inline: auto;
+  }
+}
+
+/* Solutions grid: with the lead tile spanning two columns, the last tile was
+   left alone in its row. Let it fill the row. Written by position so an admin
+   adding or removing a solution keeps the grid whole. */
+@media (min-width: 769px) and (max-width: 980px) {
+  #solutions .grid.grid--cards > .solutionCard:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 981px) {
+  #solutions .grid.grid--cards > .solutionCard:last-child:nth-child(3n) {
+    grid-column: 1 / -1;
+  }
+
+  #solutions .grid.grid--cards > .solutionCard:last-child:nth-child(3n + 1):not(:first-child) {
+    grid-column: span 2;
+  }
+}
