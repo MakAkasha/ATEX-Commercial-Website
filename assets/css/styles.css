@@ -8467,3 +8467,420 @@ body.consent-open .waBtn {
 /* ==========================================================================
    BLOG ARTICLE COMPONENTS                                          [END BLOCK]
    ==========================================================================*/
+
+/* ==========================================================================
+   UI REFRESH 2026-12 — FINAL LAYER (wins over every earlier patch layer)
+   Same light + amber theme. Polish only: focus rings, buttons, fields,
+   card hover, chips, FAQ, 404. Every px is calc(N * var(--font-scale)).
+   Arabic: no letter-spacing, rendered text never below 12px.
+   ==========================================================================*/
+:root {
+  --ui-amber: #ff9933;
+  --ui-amber-deep: #e07800;
+  --ui-ring: 0 0 0 calc(4px * var(--font-scale)) rgba(255, 153, 51, 0.32);
+  --ui-radius-btn: calc(15px * var(--font-scale));
+  --ui-lift: 0 calc(16px * var(--font-scale)) calc(36px * var(--font-scale)) rgba(0, 43, 68, 0.12);
+  --ui-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Arabic safety: no tracking on Arabic copy ---- */
+html[lang="ar"] body *:not([dir="ltr"]):not([lang="en"]) {
+  letter-spacing: 0;
+}
+
+/* ---- One focus-visible ring for every interactive element ---- */
+html a:focus-visible,
+html button:focus-visible,
+html summary:focus-visible,
+html [tabindex]:not([tabindex="-1"]):focus-visible,
+.nav__link:focus-visible,
+.chip:focus-visible,
+.footer__link:focus-visible,
+.faq__q:focus-visible,
+.solutionCard:focus-visible,
+.waBtn:focus-visible,
+.nav__toggle:focus-visible,
+.blogCard a:focus-visible {
+  outline: calc(2px * var(--font-scale)) solid var(--ui-amber-deep);
+  outline-offset: calc(3px * var(--font-scale));
+  box-shadow: var(--ui-ring);
+}
+
+.btn:focus-visible {
+  border-radius: var(--ui-radius-btn);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  min-height: 48px;
+  padding-block: calc(11px * var(--font-scale));
+  padding-inline: calc(22px * var(--font-scale));
+  border-radius: var(--ui-radius-btn);
+  line-height: 1.5;
+  transition:
+    transform 240ms var(--ui-ease-out),
+    background-color 200ms ease,
+    box-shadow 240ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn--small {
+  min-height: 44px;
+  padding-inline: calc(16px * var(--font-scale));
+}
+
+.btn--primary {
+  border-color: rgba(176, 90, 0, 0.35);
+}
+
+.btn--primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 calc(4px * var(--font-scale)) calc(12px * var(--font-scale)) rgba(255, 140, 0, 0.3);
+}
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(0, 43, 68, 0.2);
+  box-shadow: 0 calc(2px * var(--font-scale)) calc(6px * var(--font-scale)) rgba(0, 43, 68, 0.05);
+}
+
+.btn--ghost:hover {
+  background: #fff6ea;
+  border-color: var(--ui-amber);
+  box-shadow: 0 calc(8px * var(--font-scale)) calc(20px * var(--font-scale)) rgba(255, 153, 51, 0.18);
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- Text links inside reading copy ---- */
+:is(.blogPostContent, .legal, .privacy, .terms, .customPage) a:not(.btn) {
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(1.5px * var(--font-scale));
+  text-underline-offset: calc(4px * var(--font-scale));
+  text-decoration-color: rgba(224, 120, 0, 0.45);
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+
+:is(.blogPostContent, .legal, .privacy, .terms, .customPage) a:not(.btn):hover {
+  text-decoration-color: var(--ui-amber-deep);
+}
+
+.footer__link {
+  transition: color 180ms ease, transform 220ms var(--ui-ease-out);
+}
+
+/* ---- Section headings: calmer Arabic leading, consistent rhythm ---- */
+.section__head h2 {
+  line-height: 1.5;
+}
+
+.section__head p {
+  line-height: 1.8;
+}
+
+/* ---- Form fields ---- */
+.field__label {
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.7;
+  margin-bottom: calc(6px * var(--font-scale));
+}
+
+.field__input {
+  min-height: 48px;
+  border: calc(1.5px * var(--font-scale)) solid rgba(0, 43, 68, 0.16);
+  border-radius: calc(14px * var(--font-scale));
+  background: #fff;
+  transition: border-color 180ms ease, box-shadow 200ms ease, background-color 180ms ease;
+}
+
+.field__input:hover {
+  border-color: rgba(0, 43, 68, 0.32);
+}
+
+.field__input:focus,
+.field__input:focus-visible {
+  outline: none;
+  border-color: var(--ui-amber-deep);
+  background: #fff;
+  box-shadow: var(--ui-ring);
+}
+
+.field__input.is-invalid {
+  border-color: #c62828;
+  box-shadow: 0 0 0 calc(4px * var(--font-scale)) rgba(198, 40, 40, 0.14);
+}
+
+.field__error {
+  font-size: calc(15px * var(--font-scale));
+  line-height: 1.7;
+  color: #b42318;
+}
+
+/* ---- Contact wizard ---- */
+.formSteps__stage {
+  display: block;
+}
+
+.formStep.is-active {
+  animation: none; /* auto-animate fades the steps in and out */
+}
+
+.formSteps__dots li {
+  font-size: calc(15px * var(--font-scale));
+}
+
+.formSteps__bar {
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.formSteps__barFill {
+  transition: width 360ms var(--ui-ease-out);
+}
+
+.formSteps__nav {
+  gap: calc(12px * var(--font-scale));
+}
+
+/* ---- Chips and tags (Arabic, so 12px+ rendered) ---- */
+.blogTagChip,
+.blogCard__pill,
+.nf__badge,
+.nf__quicknav-link {
+  font-size: calc(15px * var(--font-scale));
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.blogTagChip {
+  padding: calc(4px * var(--font-scale)) calc(10px * var(--font-scale));
+  border: 1px solid rgba(0, 43, 68, 0.08);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.blogTagChip:hover {
+  background: var(--primary-14);
+  border-color: var(--primary-35);
+}
+
+.nf__quicknav-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: calc(18px * var(--font-scale));
+  transition: border-color 180ms ease, background-color 180ms ease, transform 220ms var(--ui-ease-out);
+}
+
+.nf__quicknav-link:hover {
+  background: #fff6ea;
+  border-color: var(--ui-amber);
+  transform: translateY(calc(-2px * var(--font-scale)));
+}
+
+/* ---- Cards: keep each structure, add soft depth and a gentle lift ---- */
+.blogCard,
+.whyKeypoints__item,
+.faq__item {
+  transition: transform 260ms var(--ui-ease-out), box-shadow 260ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blogCard:hover,
+  .whyKeypoints__item:hover {
+    transform: translateY(calc(-4px * var(--font-scale)));
+    box-shadow: var(--ui-lift);
+    border-color: rgba(255, 153, 51, 0.4);
+  }
+}
+
+.blogCard__title {
+  line-height: 1.6;
+}
+
+.blogCard__desc {
+  line-height: 1.8;
+}
+
+/* ---- FAQ accordion ---- */
+.faq__item {
+  border: 1px solid rgba(0, 43, 68, 0.08);
+  border-radius: calc(16px * var(--font-scale));
+}
+
+.faq__item:hover,
+.faq__item.is-open {
+  border-color: rgba(255, 153, 51, 0.5);
+}
+
+.faq__item.is-open {
+  background: #fffaf3;
+}
+
+.faq__q {
+  min-height: 56px;
+}
+
+.faq__qText {
+  font-size: calc(18px * var(--font-scale));
+  line-height: 1.7;
+}
+
+.faq__icon {
+  transition: transform 260ms var(--ui-ease-out), background-color 200ms ease;
+}
+
+/* ---- 404 ---- */
+.nf__title {
+  font-size: calc(34px * var(--font-scale));
+  line-height: 1.5;
+}
+
+.nf__desc {
+  font-size: calc(19px * var(--font-scale));
+  line-height: 1.8;
+}
+
+/* ---- Readability floor: Arabic copy never renders below 12px ---- */
+.topbar__item,
+.topbar__item span:not(.topbar__extIcon),
+.topbar__item strong,
+.topbar__tagline,
+.heroVideo__kicker,
+.pill,
+.metric__label,
+.metric__value,
+.glass__hint,
+.platformSection__kicker,
+.platformSection__panelTitle,
+.platformSection__panelTime,
+.stat__label,
+.finalCta__badge,
+.footer__soon,
+.contactHero__eyebrow,
+.contactHero__points li,
+.contactPage__formSubtitle,
+.formNote,
+.breadcrumbNav__item,
+.blogReadingTime,
+.blogCard time,
+.nf__links-label,
+.industriesShowcase__index,
+.whyKeypoints__index {
+  font-size: calc(15px * var(--font-scale));
+  line-height: 1.7;
+}
+
+.platformSection__liveLabel,
+.platformSection__chartLabel,
+.platformSection__statusBadge {
+  font-size: 12px;
+}
+
+.topbar__item a,
+.brand {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn,
+.btn--small,
+.contactPage__submitBtn {
+  min-height: 48px;
+}
+
+.btn--small {
+  min-height: 44px;
+}
+
+.contactPage__infoList li,
+.contactPage__infoList li span,
+.contactPage__infoList li a,
+.formSteps__dots li span,
+.blogIntroPanel__item span,
+.blogIntroPanel__item strong,
+.blogCard__footer .btn,
+.trustStrip__item span,
+.industriesShowcase__hint span {
+  font-size: calc(15px * var(--font-scale));
+}
+
+.contactPage__infoList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.formSteps__nav .btn,
+.formSteps__nav [data-step-prev] {
+  min-height: 48px;
+}
+
+.solutionsPage__eyebrow,
+.solutionsPage__detailKicker,
+.solutionsPage__heroBadges li,
+.solutionsPage__useCases span,
+.solutionsPage__sectionKicker,
+.breadcrumbs a,
+.breadcrumbs span,
+.breadcrumbs strong,
+.blogPostHeadMeta__pill,
+.blogPostHeadMeta time,
+.blogPostContent figcaption,
+.blogPostContent th,
+.blogPostContent td,
+.blogShare__label,
+.blogShare__btn span,
+.blogPostFooter__note,
+.subpage__back .btn {
+  font-size: calc(15px * var(--font-scale));
+}
+
+html body .btn.btn--small,
+html body .blogShare__btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (min-width: 981px) {
+  html body .nav__link {
+    min-height: 44px;
+  }
+}
+
+html body .btn.btn--small,
+html body figcaption,
+html body .blogPostContent figure figcaption,
+html body figure figcaption,
+html body .solutionsPage__hero li span {
+  font-size: calc(15px * var(--font-scale));
+}
+
+/* ---- Reduced motion: nothing moves, everything visible ---- */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .blogCard,
+  .whyKeypoints__item,
+  .faq__item,
+  .nf__quicknav-link,
+  .footer__link,
+  .formSteps__barFill {
+    transition-duration: 0.01ms;
+  }
+
+  .blogCard:hover,
+  .whyKeypoints__item:hover,
+  .nf__quicknav-link:hover,
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}
