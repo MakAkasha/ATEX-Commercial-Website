@@ -549,7 +549,14 @@
           <% } %>
 
           <% if (quotes.length) { %>
-          <div class="grid grid--cards quotesGrid">
+          <%# Testimonials: a grid on desktop, a slow looping marquee on phones
+              and small tablets (CSS gates the motion to max-width 768px and no
+              reduced-motion preference). initMarquee() reads the data-marquee-*
+              attributes; data-marquee-speed keeps it slower than the logo strip. %>
+          <div class="quotesMarquee" data-marquee data-marquee-speed="30" aria-label="آراء عملائنا">
+            <div class="quotesMarquee__viewport" data-marquee-viewport>
+              <div class="quotesMarquee__runner" data-marquee-runner>
+          <div class="grid grid--cards quotesGrid" data-marquee-content>
             <% quotes.forEach(function(t){ %>
               <figure class="quoteCard">
                 <span class="quoteCard__mark" aria-hidden="true">”</span>
@@ -606,6 +613,9 @@
                 </figcaption>
               </figure>
             <% }) %>
+          </div>
+              </div>
+            </div>
           </div>
           <% } %>
         </div>

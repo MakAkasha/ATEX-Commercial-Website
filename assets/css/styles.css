@@ -8884,3 +8884,57 @@ html body .solutionsPage__hero li span {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Testimonials marquee (phones and small tablets only)
+   Desktop and reduced-motion keep the grid; generated clones stay hidden.
+   ========================================================================== */
+.quotesMarquee [data-marquee-clone] {
+  display: none;
+}
+
+.quotesMarquee.is-paused .quotesMarquee__runner {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .quotesMarquee__viewport {
+    overflow: hidden;
+    direction: ltr;
+    margin-inline: calc(-1 * var(--s-3));
+    padding-block: var(--s-1);
+  }
+
+  .quotesMarquee__runner {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    direction: ltr;
+    will-change: transform;
+    animation: marqueeRun var(--marquee-duration) linear infinite;
+  }
+
+  .quotesMarquee.is-static .quotesMarquee__runner {
+    animation: none;
+  }
+
+  .quotesMarquee [data-marquee-clone] {
+    display: flex;
+  }
+
+  .quotesMarquee .grid.quotesGrid {
+    display: flex;
+    align-items: stretch;
+    flex: 0 0 auto;
+    gap: var(--s-4);
+    margin-top: var(--s-2);
+    padding-inline-end: var(--s-4);
+    direction: ltr;
+  }
+
+  .quotesMarquee .quoteCard {
+    flex: 0 0 auto;
+    width: min(calc(300px * var(--font-scale)), 78vw);
+    direction: rtl;
+  }
+}

@@ -263,7 +263,7 @@ function initMarquee() {
     root.style.setProperty("--marquee-distance", `${sourceWidth.toFixed(3)}px`);
 
     // Optional dynamic duration based on px/s speed
-    const pxPerSecond = 90;
+    const pxPerSecond = Number(root.dataset.marqueeSpeed) || 90;
     const duration = Math.max(8, sourceWidth / pxPerSecond);
     root.style.setProperty("--marquee-duration", `${duration}s`);
 
@@ -299,6 +299,10 @@ function initMarquee() {
   marquees.forEach((root) => {
     root.addEventListener("mouseenter", () => root.classList.add("is-paused"));
     root.addEventListener("mouseleave", () => root.classList.remove("is-paused"));
+    // Touch: hold a finger on the strip to pause it and read.
+    root.addEventListener("touchstart", () => root.classList.add("is-paused"), { passive: true });
+    root.addEventListener("touchend", () => root.classList.remove("is-paused"));
+    root.addEventListener("touchcancel", () => root.classList.remove("is-paused"));
   });
 }
 
