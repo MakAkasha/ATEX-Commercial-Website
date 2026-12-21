@@ -114,7 +114,7 @@ function formatArabicDate(dateStr) {
   if (!dateStr) return "";
   try {
     const d = new Date(String(dateStr).replace(" ", "T"));
-    return d.toLocaleDateString("ar-SA", { year: "numeric", month: "long", day: "numeric" });
+    return d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { year: "numeric", month: "long", day: "numeric" });
   } catch {
     return String(dateStr);
   }
