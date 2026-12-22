@@ -57,6 +57,7 @@ const EXPECTED_CSP_DIRECTIVES = {
     "https://googleads.g.doubleclick.net",
     "https://tracker.metricool.com",
     "https://analytics.tiktok.com",
+    "https://static.cloudflareinsights.com",
   ],
   scriptSrcAttr: ["'unsafe-inline'"],
   // Google Ads conversion hosts reviewed and approved by the owner 2026-12-22.
@@ -73,6 +74,7 @@ const EXPECTED_CSP_DIRECTIVES = {
     "https://stats.g.doubleclick.net",
     "https://tracker.metricool.com",
     "https://analytics.tiktok.com",
+    "https://cloudflareinsights.com",
   ],
   frameSrc: [
     "'self'",

@@ -57,6 +57,7 @@ function buildCspDirectives() {
       "https://googleads.g.doubleclick.net",
       "https://tracker.metricool.com",
       "https://analytics.tiktok.com",
+      "https://static.cloudflareinsights.com",
     ],
     scriptSrcAttr: ["'unsafe-inline'"],
     // Google Ads conversions (gtag send_to AW-...) call google.com, googleadservices
@@ -74,6 +75,7 @@ function buildCspDirectives() {
       "https://stats.g.doubleclick.net",
       "https://tracker.metricool.com",
       "https://analytics.tiktok.com",
+      "https://cloudflareinsights.com",
     ],
     frameSrc: ["'self'", "https://www.youtube-nocookie.com", "https://www.youtube.com", "https://www.google.com", "https://td.doubleclick.net"],
     mediaSrc: ["'self'", "https:", "blob:"],
