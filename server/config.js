@@ -53,12 +53,27 @@ function buildCspDirectives() {
       "https://cdn.jsdelivr.net",
       "https://www.googletagmanager.com",
       "https://www.google-analytics.com",
+      "https://www.googleadservices.com",
+      "https://googleads.g.doubleclick.net",
       "https://tracker.metricool.com",
       "https://analytics.tiktok.com",
     ],
     scriptSrcAttr: ["'unsafe-inline'"],
-    connectSrc: ["'self'", "https://www.googletagmanager.com", "https://www.google-analytics.com", "https://tracker.metricool.com", "https://analytics.tiktok.com"],
-    frameSrc: ["'self'", "https://www.youtube-nocookie.com", "https://www.youtube.com", "https://www.google.com"],
+    // Google Ads conversions (gtag send_to AW-...) call google.com, googleadservices
+    // and the doubleclick hosts; without them every conversion ping is blocked.
+    connectSrc: [
+      "'self'",
+      "https://www.googletagmanager.com",
+      "https://www.google-analytics.com",
+      "https://*.google-analytics.com",
+      "https://www.google.com",
+      "https://www.googleadservices.com",
+      "https://googleads.g.doubleclick.net",
+      "https://stats.g.doubleclick.net",
+      "https://tracker.metricool.com",
+      "https://analytics.tiktok.com",
+    ],
+    frameSrc: ["'self'", "https://www.youtube-nocookie.com", "https://www.youtube.com", "https://www.google.com", "https://td.doubleclick.net"],
     mediaSrc: ["'self'", "https:", "blob:"],
   };
 }
