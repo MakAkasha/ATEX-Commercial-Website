@@ -9488,3 +9488,78 @@ main h3,
   text-wrap: pretty;
 }
 /* === end Review 2026-12 R2: TYPE SCALE === */
+
+/* === Review 2026-12 R3: BUTTON ROWS ===
+   Owner feedback: a pair of buttons that wraps so one sits alone on a second
+   line looks accidental. Rows of call-to-action buttons now stay on one line
+   wherever both labels fit. On a phone, rows whose labels are too long to sit
+   side by side become a deliberate stack of equal full-width buttons instead
+   of a ragged wrap. */
+.heroVideo__actions,
+.platformSection__actions,
+.solutionsPage__heroActions,
+.solutionsPage__detailActions {
+  flex-wrap: nowrap;
+}
+
+.heroVideo__actions > .btn,
+.platformSection__actions > .btn,
+.solutionsPage__heroActions > .btn,
+.solutionsPage__detailActions > .btn {
+  white-space: nowrap;
+  padding-inline: 16px;
+  font-size: 15.5px;
+}
+
+.solutionsPage__detailActions > .btn {
+  font-size: 13.5px;
+  padding-inline: 14px;
+}
+
+@media (max-width: 768px) {
+  .solutionsPage__detailActions .btn {
+    width: auto;
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Short label pairs: share the row, each sized to its label. */
+  .heroVideo__actions > .btn,
+  .platformSection__actions > .btn,
+  .solutionsPage__detailActions > .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+
+  .heroVideo__actions,
+  .platformSection__actions,
+  .solutionsPage__detailActions {
+    gap: 8px;
+  }
+
+  /* Long label pairs (solution and sector heroes): an even stack. */
+  .solutionsPage__heroActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .solutionsPage__heroActions > .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  /* Smallest phones: the detail-card pair becomes an even stack. */
+  .solutionsPage__detailActions {
+    flex-direction: column;
+  }
+
+  .solutionsPage__detailActions > .btn {
+    width: 100%;
+  }
+}
+/* === end Review 2026-12 R3: BUTTON ROWS === */

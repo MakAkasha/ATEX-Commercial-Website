@@ -66,6 +66,8 @@ function buildCspDirectives() {
       "https://www.googletagmanager.com",
       "https://www.google-analytics.com",
       "https://*.google-analytics.com",
+      "https://analytics.google.com",
+      "https://ad.doubleclick.net",
       "https://www.google.com",
       "https://www.googleadservices.com",
       "https://googleads.g.doubleclick.net",
