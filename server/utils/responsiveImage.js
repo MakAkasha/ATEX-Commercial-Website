@@ -102,65 +102,42 @@ const IMAGE_SIZES = Object.freeze({
   heroAsset: "(max-width: 980px) 29vw, 14vw",
 
   /**
-   * home.ejs — #blog .homeBlogCard__media (aspect-ratio 16/10).
-   * Desktop: .grid--posts is 3 columns with a 13.6px gap inside .container,
-   * so (986 - 27.2) / 3 = 320px.
+   * home.ejs — #blog .homeBlogCard__media (aspect-ratio 3/2).
+   * Desktop: 3 columns with a 20px gap inside the 1200px .container = 387px.
    * <=980px the grid becomes a horizontal scroller: `flex: 0 0 min(78vw, 349px)`.
    * <=768px: `flex-basis: min(90vw, 332px)`, which caps out at a 369px viewport.
    */
   homeBlogCover:
-    "(max-width: 368px) 90vw, (max-width: 768px) 332px, (max-width: 980px) 349px, (max-width: 1020px) 32vw, 320px",
+    "(max-width: 368px) 90vw, (max-width: 768px) 332px, (max-width: 980px) 349px, (max-width: 1234px) 32vw, 387px",
 
   /**
    * blog-list.ejs — .blogCard__media inside .blogGrid.
-   * Desktop: 3 columns, 13.6px gap -> 320px; the featured first card spans two
-   * columns and splits 1.05fr/1fr internally -> 334px, the value used here.
+   * Desktop: 3 equal columns, 20px gap -> 387px.
    * <=980px: 2 columns -> (100vw - 34 - 13.6) / 2.
    * <=768px: 1 column -> full container width.
    */
   blogCardCover:
-    "(max-width: 768px) calc(100vw - 34px), (max-width: 980px) calc((100vw - 48px) / 2), (max-width: 1020px) 32vw, 334px",
+    "(max-width: 768px) calc(100vw - 34px), (max-width: 980px) calc((100vw - 48px) / 2), (max-width: 1234px) 32vw, 387px",
 
   /**
-   * blog-post.ejs — .subpage__cover inside .subpage__panel (17px padding,
-   * 11.9px at <=768px) inside .container. So 986 - 36 = 950px at the cap.
+   * blog-post.ejs — .subpage__cover, capped at the 765px reading column.
    * This is the page's LCP element; the same string is reused for its preload.
    */
-  blogPostCover: "(max-width: 768px) calc(100vw - 60px), (max-width: 1020px) calc(100vw - 70px), 950px",
+  blogPostCover: "(max-width: 768px) calc(100vw - 60px), (max-width: 835px) calc(100vw - 70px), 765px",
 
   /**
    * blog-post.ejs — .blogRelated__grid, 3 columns / 2 at <=980px / 1 at <=600px,
    * directly inside .container with a 13.6px gap.
    */
   blogRelatedCover:
-    "(max-width: 600px) calc(100vw - 34px), (max-width: 980px) calc((100vw - 48px) / 2), (max-width: 1020px) 32vw, 320px",
+    "(max-width: 600px) calc(100vw - 34px), (max-width: 980px) calc((100vw - 48px) / 2), (max-width: 1234px) 32vw, 387px",
 
   /**
-   * solutions.ejs and industry-detail.ejs — .solutionsPage__heroPrimary.
-   * .solutionsPage__heroInner is `0.94fr 1.06fr` with a 22.1px gap, and
-   * .solutionsPage__heroMedia is `1fr 0.52fr` with a 10.2px gap, so the primary
-   * figure is ((986 - 22.1) * 0.53 - 10.2) / 1.52 = 329px at the container cap.
-   * <=980px heroInner collapses to one column, which makes the figure *wider*:
-   * (100vw - 44.2) / 1.52, near enough 63vw.
-   * <=768px heroMedia collapses too and the figure fills the container.
-   */
-  solutionsHeroPrimary:
-    "(max-width: 768px) calc(100vw - 34px), (max-width: 980px) 63vw, (max-width: 1020px) 33vw, 329px",
-
-  /**
-   * solutions.ejs — the two .solutionsPage__heroStack figures, the 0.52fr
-   * column: ((986 - 22.1) * 0.53 - 10.2) * 0.342 = 171px at the cap.
-   * <=768px the stack becomes two side-by-side columns with a 6.8px gap.
-   */
-  solutionsHeroStack:
-    "(max-width: 768px) calc((100vw - 41px) / 2), (max-width: 980px) 33vw, (max-width: 1020px) 17vw, 171px",
-
-  /**
-   * solution-detail.ejs — .solutionsPage__heroMedia--single is a single column,
-   * so the figure takes the whole 1.06fr track: (986 - 22.1) * 0.53 = 511px.
+   * solutions, industries and both detail pages — .solutionsPage__heroMedia
+   * --single, one 3/2 figure in the 1fr/1fr hero: (1200 - 48) / 2 = 576px.
    * <=980px heroInner is one column and it fills the container.
    */
-  solutionDetailHero: "(max-width: 980px) calc(100vw - 34px), (max-width: 1020px) 51vw, 511px",
+  solutionDetailHero: "(max-width: 980px) calc(100vw - 34px), (max-width: 1234px) calc(50vw - 41px), 576px",
 
   /**
    * products.ejs — .products-page__cardMedia img.

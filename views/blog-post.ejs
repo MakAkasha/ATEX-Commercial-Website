@@ -12,12 +12,14 @@
           <ol class="breadcrumbNav__list">
             <li class="breadcrumbNav__item"><a href="/">الرئيسية</a></li>
             <li class="breadcrumbNav__item"><a href="/blog">المدونة</a></li>
-            <li class="breadcrumbNav__item breadcrumbNav__item--current" aria-current="page"><%= post.title %></li>
+            <li class="breadcrumbNav__item breadcrumbNav__item--current" aria-current="page"><%= splitTitle(post.title).main %></li>
           </ol>
         </nav>
 
         <header class="subpage__head">
-          <h1 class="subpage__title"><%= post.title %></h1>
+          <% const postTitle = splitTitle(post.title); %>
+          <h1 class="subpage__title"><%= postTitle.main %></h1>
+          <% if (postTitle.sub) { %><p class="subpage__subtitle"><%= postTitle.sub %></p><% } %>
           <div class="blogPostHeadMeta">
             <% if (post.formattedDate) { %>
               <time class="subpage__meta" datetime="<%= post.isoPublished || '' %>"><%= post.formattedDate %></time>
@@ -116,7 +118,7 @@
                         <% } %>
                         <% if (rp.formattedDate) { %><time><%= rp.formattedDate %></time><% } %>
                       </div>
-                      <h3 class="blogCard__title"><%= rp.title %></h3>
+                      <h3 class="blogCard__title"><%= splitTitle(rp.title).main %></h3>
                       <p class="blogCard__desc"><%= rp.excerpt %></p>
                       <div class="blogCard__footer"><span class="btn btn--ghost btn--small">اقرأ المقال</span></div>
                     </div>
@@ -129,10 +131,10 @@
       </div>
 
       <%- include('partials/final-cta', {
-        heading: 'هل واجهت تحديات مشابهة في مشروعك؟',
+        heading: 'لديك مشروع مشابه؟',
         subheading: 'أرسل لنا مخططك ونقترح الأنظمة المناسبة له.',
         mainAction: '<a class="btn btn--primary" href="/contact-us">احجز استشارتك المجانية</a>',
-        cardHeading: 'تحدّث مع مهندس من فريقنا عن مشروعك',
+        cardHeading: 'تحدّث مع مهندس',
         cardDesc: 'نراجع متطلباتك ونرسل لك مقترحاً بالأنظمة المناسبة. نرد عليك في نفس يوم العمل.'
       }) %>
     </main>

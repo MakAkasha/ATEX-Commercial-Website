@@ -39,7 +39,7 @@
               section of the page, so the figure is its LCP element. %>
           <div class="solutionsPage__heroMedia solutionsPage__heroMedia--single" aria-hidden="true">
             <figure class="solutionsPage__heroPrimary">
-              <%- picture(industry.image, { alt: industry.title, sizes: imageSizes.solutionsHeroPrimary, loading: 'eager', fetchpriority: 'high', width: 1620, height: 1080 }) %>
+              <%- picture(industry.image, { alt: industry.title, sizes: imageSizes.solutionDetailHero, loading: 'eager', fetchpriority: 'high', width: 1620, height: 1080 }) %>
             </figure>
           </div>
         </div>
@@ -113,7 +113,7 @@
           <div class="container">
             <div class="section__head">
               <p class="solutionsPage__sectionKicker">RECOMMENDED SOLUTIONS</p>
-              <h2>حلول مناسبة لهذا القطاع</h2>
+              <h2>الحلول المناسبة</h2>
             </div>
             <%- include('partials/solutions-grid', { items: relatedSolutions }) %>
           </div>
@@ -125,7 +125,7 @@
           <div class="container">
             <div class="section__head">
               <p class="solutionsPage__sectionKicker">قطاعات ذات صلة</p>
-              <h2>قطاعات أخرى ذات صلة</h2>
+              <h2>قطاعات أخرى</h2>
             </div>
             <%- include('partials/industries-grid', { items: relatedIndustries }) %>
           </div>

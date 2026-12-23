@@ -3,6 +3,7 @@
     <div class="section__head">
       <p class="solutionsPage__sectionKicker"><%= page.journey.kicker %></p>
       <h2 id="recJourneyTitle"><%= page.journey.title %></h2>
+      <% if (page.journey.lede) { %><p><%= page.journey.lede %></p><% } %>
     </div>
 
     <ol class="recJourney__steps">

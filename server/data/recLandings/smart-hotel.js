@@ -60,9 +60,9 @@ module.exports = {
     // Non-breaking spaces bind the Latin tokens to the Arabic word they belong
     // to. Without them the wrap strands "GRMS" at the head of line two, which
     // reads as a new clause rather than the end of the noun phrase.
-    h1: "نظام إدارة غرف الفنادق GRMS بمعيار مفتوح",
-    h1Highlight: "بمعيار مفتوح",
-    lede: "أتمتة الفنادق على KNX لفنادق 40-120 غرفة في جدة: منطق الإشغال، الإضاءة، التكييف، وتكامل PMS. الغرفة تعمل كاملة بدون إنترنت.",
+    h1: "إدارة غرف الفنادق GRMS",
+    h1Highlight: "GRMS",
+    lede: "أتمتة الفنادق على معيار KNX المفتوح لفنادق 40-120 غرفة في جدة: منطق الإشغال، الإضاءة، التكييف، وتكامل PMS. الغرفة تعمل كاملة بدون إنترنت.",
     chips: [
       "بطاقة الغرفة ومنطق الإشغال",
       "منظم الحرارة الذكي لكل غرفة",
@@ -107,7 +107,7 @@ module.exports = {
 
   productsSection: {
     kicker: "مكوّنات النظام",
-    title: "ماذا يفعل نظام GRMS داخل الغرفة",
+    title: "GRMS داخل الغرفة",
     lede: "ثمانية أجزاء تعمل على ناقل واحد داخل الغرفة. اختر جزءاً، أو تصفّح الكل.",
   },
 
@@ -239,7 +239,7 @@ module.exports = {
     // page's one natural English mention of the phrase MEP consultants search
     // in English — the Arabic body carries the term as GRMS everywhere else.
     kicker: "Guest Room Management System",
-    title: "ما الذي يتكامل معه النظام، وكيف",
+    title: "التكامل مع أنظمة الفندق",
     lede: "نظام إدارة غرف الفنادق يربط الغرفة بـ PMS و BMS ومنظومة الدخول والتكييف. هذه الطبقات الثلاث التي نسلّمها، وما تتحدث به كل طبقة.",
     layers: [
       {
@@ -293,7 +293,8 @@ module.exports = {
 
   journey: {
     kicker: "خطوات التنفيذ",
-    title: "كيف ننفّذ في فندق يعمل ولا يستطيع إغلاق أدوار",
+    title: "التنفيذ والفندق يعمل",
+    lede: "كيف ننفّذ في فندق لا يستطيع إغلاق أدوار.",
     steps: [
       {
         n: "1",
@@ -325,7 +326,7 @@ module.exports = {
 
   roi: {
     kicker: "العائد التشغيلي",
-    title: "ماذا يتغيّر في تشغيل الفندق",
+    title: "أثره على التشغيل",
     cards: [
       {
         icon: "bolt",
@@ -352,7 +353,8 @@ module.exports = {
 
   sustainability: {
     kicker: "المعيار المفتوح",
-    title: "ماذا يحدث لمبناك إذا اختفى المقاول",
+    title: "نظام لا يرتبط بمقاول",
+    lede: "ماذا يحدث لمبناك إذا اختفى المقاول؟",
     items: [
       {
         title: "KNX معيار دولي مفتوح",
@@ -372,12 +374,12 @@ module.exports = {
 
   proof: {
     kicker: "مراجع معلنة",
-    title: "19 عميلاً بأسمائهم على موقعنا",
+    title: "عملاؤنا بأسمائهم",
     // Load-bearing and must not be dropped: these are property-development
     // clients, not hotels. ATEX has hotel experience but it is not cleared to
     // name, and the page must not leave a reader believing a hotel reference
     // list exists behind this section.
-    lede: "الشهادات أدناه من شركات تطوير عقاري نفّذنا لها مشاريع، وليست من فنادق. نعرضها مرجعاً على طريقة عملنا، ودليلاً على أننا جهة قائمة في جدة بعملاء يمكن التحقق منهم.",
+    lede: "19 عميلاً بأسمائهم على موقعنا. الشهادات أدناه من شركات تطوير عقاري نفّذنا لها مشاريع، وليست من فنادق. نعرضها مرجعاً على طريقة عملنا، ودليلاً على أننا جهة قائمة في جدة بعملاء يمكن التحقق منهم.",
     logos: PARTNER_LOGOS,
     testimonials: TESTIMONIALS,
   },

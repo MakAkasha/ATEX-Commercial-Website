@@ -20,6 +20,7 @@ const contactRoutes = require("./routes/contact");
 const { router: customPagesRoutes } = require("./routes/customPages");
 const { router: settingsRoutes } = require("./routes/settings");
 const pagesRoutes = require("./routes/pages");
+const { splitTitle } = require("./utils/splitTitle");
 const { getSolutions, getIndustries, getRecLandings } = require("./data/contentRegistry");
 const { memoize } = require("./utils/ttlCache");
 const { createResponsiveImage, IMAGE_SIZES } = require("./utils/responsiveImage");
@@ -571,6 +572,7 @@ app.locals.picture = picture;
 app.locals.imagePreload = preload;
 app.locals.imageSizes = IMAGE_SIZES;
 app.locals.imageSize = imageSize;
+app.locals.splitTitle = splitTitle;
 app.locals.siteOrigin = SITE_ORIGIN;
 // Self-hosted TinyMCE for the admin blog editor (admin/admin.html loads
 // /vendor/tinymce/tinymce.min.js; admin/admin.js pins base_url to this prefix,

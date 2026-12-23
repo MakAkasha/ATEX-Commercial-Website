@@ -20,7 +20,7 @@
             </nav>
             <span class="solutionsPage__eyebrow">أتكس · الحلول</span>
             <h1 class="solutionsPage__title"><%= solution.h1 || solution.title %></h1>
-            <p class="solutionsPage__desc"><%= solution.summary %></p>
+            <p class="solutionsPage__desc"><%= solution.lead || solution.summary %></p>
 
             <div class="solutionsPage__heroActions">
               <a class="btn btn--primary" href="/contact-us">اطلب استشارة لهذا الحل</a>
@@ -153,7 +153,7 @@
           <div class="container">
             <div class="section__head">
               <p class="solutionsPage__sectionKicker">قطاعات ذات صلة</p>
-              <h2>قطاعات يرتبط بها هذا الحل</h2>
+              <h2>القطاعات المناسبة</h2>
             </div>
             <%- include('partials/industries-grid', { items: relatedIndustries }) %>
           </div>
@@ -167,7 +167,7 @@
           <div class="container">
             <div class="section__head">
               <p class="solutionsPage__sectionKicker">حلول ذات صلة</p>
-              <h2>حلول أخرى قد تهمكم</h2>
+              <h2>حلول أخرى</h2>
               <p>أنظمة أخرى تركّبها أتكس.</p>
             </div>
 
