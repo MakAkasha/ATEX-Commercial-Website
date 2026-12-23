@@ -9897,3 +9897,20 @@ body.has-hero-video .header.is-scrolled {
   }
 }
 /* === end Review 2026-12 R4: PHOTOS + MODERN SHELL === */
+
+/* ---- "Why ATEX" cards + FAQ: same type scale as the rest of the site ---- */
+.whyKeypoints__item p,
+.faq__a {
+  font-weight: 500;
+}
+.faq__q,
+.faq__qText,
+.faq__item.is-open .faq__qText {
+  font-size: var(--fs-h3-sm);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.faq__num {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+}
