@@ -165,11 +165,19 @@ function addImageDimensions(html, imageSize) {
   });
 }
 
+// Tags shown to readers. Posts also carry English search tags ("Smart Hotel"),
+// which stay in the metadata; on the page only Arabic tags and technical
+// acronyms with no Arabic equivalent (KNX, BMS) appear.
+function arabicTags(tags) {
+  return tags.filter((tag) => /[\u0600-\u06FF]/.test(tag) || (/^[A-Z]{3,5}$/.test(tag) && tag !== "ATEX"));
+}
+
 function processPost(post) {
   return {
     ...post,
     content_html: demoteContentH1(post.content_html),
     tags: safeJsonParse(post.tags_json, []),
+    displayTags: arabicTags(safeJsonParse(post.tags_json, [])),
     readingTime: estimateReadingTime(post.content_html || ""),
     formattedDate: formatArabicDate(post.created_at),
     isoPublished: toISODate(post.created_at),
@@ -296,7 +304,7 @@ router.get("/", (req, res) => {
       ...applyPageSeo("/", {
       title: "أتكس | أنظمة المنازل والفنادق والمباني الذكية في السعودية",
       description:
-        "أتكس في جدة تصمم أنظمة المنازل والفنادق والمباني الذكية وتركّبها للمطورين العقاريين والشركات، من الإضاءة والتكييف حتى الأمن وشواحن السيارات الكهربائية.",
+        "تصمم أتكس أنظمة المنازل والفنادق والمباني الذكية وتركّبها للمطورين العقاريين والشركات في السعودية، من الإضاءة والتكييف حتى الأمن وشواحن السيارات الكهربائية.",
       ogImage: absoluteUrl("/assets/solutions/smart-building.webp"),
       }),
       // No hero poster to preload any more: the hero is video over black, so
@@ -418,7 +426,7 @@ router.get("/blog/:slug", (req, res) => {
   const relatedPosts = allOtherRaw
     .map((p) => {
       const t = safeJsonParse(p.tags_json, []);
-      return { ...p, tags: t, formattedDate: formatArabicDate(p.created_at), score: t.filter((tag) => post.tags.includes(tag)).length };
+      return { ...p, tags: t, displayTags: arabicTags(t), formattedDate: formatArabicDate(p.created_at), score: t.filter((tag) => post.tags.includes(tag)).length };
     })
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
@@ -566,7 +574,7 @@ router.get("/solutions", (req, res) => {
     structuredData,
     ...baseRenderData(req),
     meta: withMeta(req, applyPageSeo("/solutions", {
-      title: "أنظمة المنازل والمباني الذكية في جدة | حلول أتكس",
+      title: "أنظمة المنازل والمباني الذكية في السعودية | حلول أتكس",
       description:
         "صفحة الأنظمة والحلول من أتكس: تفاصيل موسّعة لكل حل مع القدرات الأساسية، حالات الاستخدام، وصور داعمة للمشاريع داخل السعودية.",
       ogImage: absoluteUrl("/assets/solutions/smart-building.webp"),
@@ -916,8 +924,8 @@ router.get("/contact-us", (req, res) => {
     structuredData,
     ...baseRenderData(req),
     meta: withMeta(req, applyPageSeo("/contact-us", {
-      title: "تواصل مع أتكس في جدة | استشارة لمشروع منزل أو مبنى ذكي",
-      description: "تواصل مع أتكس في جدة بشأن مشروع منزل أو فندق أو مبنى ذكي. أرسل التفاصيل عبر النموذج أو واتساب، ونرد عليك في نفس يوم العمل.",
+      title: "تواصل مع أتكس | استشارة لمشروع منزل أو مبنى ذكي",
+      description: "تواصل مع أتكس بشأن مشروع منزل أو فندق أو مبنى ذكي. أرسل التفاصيل عبر النموذج أو واتساب، ونرد عليك في نفس يوم العمل.",
     })),
   });
 });

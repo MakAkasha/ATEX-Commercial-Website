@@ -1,10 +1,6 @@
 <section class="section recStack" aria-labelledby="recStackTitle">
   <div class="container">
     <div class="section__head">
-      <%# The kicker is a Latin product name inside an RTL document, so it needs
-          its own direction or the punctuation lands on the wrong end. Same
-          reason the platform names below are isolated. %>
-      <p class="solutionsPage__sectionKicker" dir="ltr"><%= page.integration.kicker %></p>
       <h2 id="recStackTitle"><%= page.integration.title %></h2>
       <p class="recStack__lede"><%= page.integration.lede %></p>
     </div>
@@ -36,7 +32,6 @@
       </ol>
 
       <aside class="recStack__side" aria-labelledby="recStackSideTitle">
-        <p class="recStack__sideKicker"><bdi><%= page.integration.sidecard.kicker %></bdi></p>
         <h3 class="recStack__sideTitle" id="recStackSideTitle"><%= page.integration.sidecard.title %></h3>
         <p class="recStack__sideLede"><%= page.integration.sidecard.lede %></p>
         <ul class="recStack__sideItems">

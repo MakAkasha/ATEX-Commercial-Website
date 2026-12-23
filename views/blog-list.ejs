@@ -20,21 +20,6 @@
           <p class="subpage__desc">مقالات عن أنظمة المباني الذكية في السعودية: التكلفة، التكامل، والتشغيل.</p>
         </header>
 
-        <section class="blogIntroPanel" aria-label="ملخص المدونة">
-          <div class="blogIntroPanel__item">
-            <strong>من مشاريع نفّذناها</strong>
-            <span>نكتب عن الأنظمة التي نركّبها: KNX، الإضاءة، والتكامل مع أنظمة المبنى.</span>
-          </div>
-          <div class="blogIntroPanel__item">
-            <strong>قبل التعاقد وبعد التسليم</strong>
-            <span>ما تحتاج معرفته عن التكلفة والصيانة والتشغيل اليومي.</span>
-          </div>
-          <div class="blogIntroPanel__item">
-            <strong>للمالك والاستشاري</strong>
-            <span>نكتب لملاك الفلل والمباني وللمكاتب الاستشارية التي تكتب المواصفات.</span>
-          </div>
-        </section>
-
         <div class="blogGrid">
           <% posts.forEach(function(p){ %>
             <article class="blogCard" data-tilt>
@@ -59,10 +44,8 @@
                 </div>
                 <div class="blogCard__body">
                   <div class="blogCard__meta">
-                    <% if (p.tags && p.tags.length) { %>
-                      <span class="blogCard__pill"><%= p.tags[0] %></span>
-                    <% } else { %>
-                      <span class="blogCard__pill">Insight</span>
+                    <% if (p.displayTags.length) { %>
+                      <span class="blogCard__pill"><%= p.displayTags[0] %></span>
                     <% } %>
                     <div class="blogCard__metaRight">
                       <% if (p.readingTime) { %>
@@ -73,9 +56,9 @@
                   </div>
                   <h2 class="blogCard__title"><%= splitTitle(p.title).main %></h2>
                   <p class="blogCard__desc"><%= p.excerpt %></p>
-                  <% if (p.tags && p.tags.length > 1) { %>
+                  <% if (p.displayTags.length > 1) { %>
                     <div class="blogTagChips">
-                      <% p.tags.slice(0, 4).forEach(function(tag){ %>
+                      <% p.displayTags.slice(0, 4).forEach(function(tag){ %>
                         <span class="blogTagChip"><%= tag %></span>
                       <% }) %>
                     </div>
@@ -95,7 +78,7 @@
       </div>
 
       <%- include('partials/final-cta', {
-        heading: 'طبّق ما قرأته في مشروعك',
+        heading: 'لديك مشروع؟',
         subheading: 'أرسل لنا مخططك ونقترح الأنظمة المناسبة له.',
         mainAction: '<a class="btn btn--primary" href="/contact-us">تواصل معنا</a>',
         cardHeading: 'تحدّث مع مهندس',

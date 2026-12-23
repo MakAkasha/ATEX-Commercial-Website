@@ -80,14 +80,12 @@ module.exports = {
   productsSection: {
     kicker: "الأنظمة",
     title: "ما نركّبه في فيلتك",
-    lede: "اختر نظاماً، أو تصفّح الكل.",
   },
 
   products: [
     {
       key: "intercom",
       category: "intercom",
-      tag: "Villa Entry",
       title: "بوابة استقبال الضيوف الذكية",
       image: "/assets/products/banners/intercom.webp",
       imageAlt: "بوابة استقبال الضيوف الذكية من ATEX",
@@ -102,7 +100,6 @@ module.exports = {
     {
       key: "screens",
       category: "screens",
-      tag: "Home Tablet",
       title: "لوحة مركزية لإدارة البيت",
       image: "/assets/products/banners/screens.webp",
       imageAlt: "لوحة مركزية لإدارة الفيلا",
@@ -117,7 +114,6 @@ module.exports = {
     {
       key: "locks",
       category: "locks",
-      tag: "Secure Access",
       title: "أقفال الأبواب الذكية للفيلا",
       image: "/assets/products/banners/locks.webp",
       imageAlt: "أقفال ذكية تناسب أبواب الفلل",
@@ -132,7 +128,6 @@ module.exports = {
     {
       key: "switches",
       category: "switches",
-      tag: "Mood Lighting",
       title: "مفاتيح مشاهد الراحة",
       image: "/assets/products/banners/switches.webp",
       imageAlt: "مفاتيح مشاهد الإضاءة داخل الفيلا",
@@ -147,7 +142,6 @@ module.exports = {
     {
       key: "doorbell",
       category: "doorbell",
-      tag: "Outdoor Welcome",
       title: "كاميرا المدخل والحديقة",
       image: "/assets/products/banners/doorplates.webp",
       imageAlt: "كاميرا جرس ذكية لمحيط الفيلا",
@@ -162,7 +156,6 @@ module.exports = {
     {
       key: "vacuum",
       category: "vacuum",
-      tag: "Central Vacuum",
       title: "نظام الشفط المركزي للفلة",
       image: "/assets/solutions/central-vacuum.webp",
       imageAlt: "نظام شفط مركزي للفيلا",
@@ -177,7 +170,6 @@ module.exports = {
     {
       key: "sound",
       category: "sound",
-      tag: "Whole-Home Audio",
       title: "ترفيه صوتي لكل زاوية",
       image: "/assets/rec/sound-systems.webp",
       imageAlt: "نظام صوتيات متعدد المناطق",
@@ -264,7 +256,6 @@ module.exports = {
   },
 
   integration: {
-    kicker: "ATEX Home Stack",
     title: "منصة واحدة لفيلتك",
     lede: "نربط الأجهزة الداخلية والخارجية مع السحابة والتطبيقات اليومية، لتتحكم في الإضاءة، الأمن، والطاقة من مكان واحد دون تعقيد أو تعدد أنظمة.",
     layers: [
@@ -282,7 +273,7 @@ module.exports = {
         title: "منصة منزلية واحدة",
         body: "لوحة ATEX Home تجمع الأجهزة، الحساسات، وجداول التشغيل في مكان واحد، مع نسخ احتياطي سحابي يضمن استمرار المشاهد حتى عند السفر.",
         bullets: [
-          "مزامنة فورية بين التطبيق، الشاشة الجدارية، وأوامر الصوت مع وضعيات أوفلاين تعمل محليًا للسيناريوهات الأساسية.",
+          "مزامنة فورية بين التطبيق، الشاشة الجدارية، وأوامر الصوت مع أوضاع تعمل محليًا دون إنترنت للسيناريوهات الأساسية.",
           "تكامل مباشر مع Apple Home وGoogle Home وAlexa لتفعيل الأوامر الصوتية والتحكم عن بعد.",
         ],
       },
@@ -292,11 +283,10 @@ module.exports = {
         body: "واجهة عربية بالكامل بإشعارات فورية، ملفات لكل فرد من العائلة، ووصول سريع للمشاهد اليومية مثل العودة للمنزل أو قفل البيت الكامل.",
         bullets: [],
         platformsTitle: "المنصات المدعومة",
-        platforms: ["Android", "iOS", "Web Console"],
+        platforms: ["Android", "iOS", "لوحة ويب"],
       },
     ],
     sidecard: {
-      kicker: "Privacy First",
       title: "خصوصية محمية 100%",
       lede: "السحابة مستضافة داخل المملكة، مع نسخ محلي مشفر في شاشة الفيلا لضمان استمرار الخدمة حتى عند انقطاع الإنترنت، وواجهة شفافة للتحكم فيما تتم مشاركته.",
       items: [
@@ -325,7 +315,7 @@ module.exports = {
       },
       {
         q: "ماذا يحدث عند انقطاع الإنترنت؟",
-        a: "الأنظمة الأساسية مثل الأقفال الذكية ومفاتيح الإضاءة تستمر في العمل يدوياً وعبر الشبكة المحلية (Local Network) حتى بدون إنترنت. فقط ميزات التحكم عن بعد خارج المنزل ستتوقف مؤقتاً.",
+        a: "الأنظمة الأساسية مثل الأقفال الذكية ومفاتيح الإضاءة تستمر في العمل يدوياً وعبر الشبكة المحلية حتى بدون إنترنت. فقط ميزات التحكم عن بعد خارج المنزل ستتوقف مؤقتاً.",
       },
       {
         q: "هل تقدمون ضمان وخدمة ما بعد البيع؟",

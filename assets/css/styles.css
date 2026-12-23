@@ -2265,37 +2265,6 @@ body.nav-open .nav__toggleLines::after {
   justify-content: center;
 }
 
-.industriesShowcase__hint {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(10px * var(--font-scale));
-  margin-top: var(--s-2);
-  color: rgba(0, 43, 68, 0.72);
-  font-size: calc(13px * var(--font-scale));
-  font-weight: 800;
-}
-
-.industriesShowcase__hintTrack {
-  width: calc(70px * var(--font-scale));
-  height: var(--s-2);
-  border-radius: var(--radius-pill);
-  border: calc(1px * var(--font-scale)) solid rgba(0, 43, 68, 0.18);
-  background: var(--navy-08);
-  position: relative;
-  overflow: hidden;
-}
-
-.industriesShowcase__hintTrack i {
-  position: absolute;
-  top: calc(1px * var(--font-scale));
-  left: calc(2px * var(--font-scale));
-  width: calc(20px * var(--font-scale));
-  height: var(--s-1);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--primary-95), rgba(255, 194, 133, 0.95));
-  animation: industriesHintSlide 1.8s ease-in-out infinite;
-}
-
 .mini {
   position: relative;
   overflow: hidden;
@@ -3196,23 +3165,6 @@ body.nav-open .nav__toggleLines::after {
   text-align: start;
 }
 
-.footer__versionTag {
-  display: flex;
-  justify-content: center;
-}
-
-.footer__version {
-  display: inline-flex;
-  align-items: center;
-  padding: calc(3px * var(--font-scale)) calc(6px * var(--font-scale));
-  border-radius: calc(6px * var(--font-scale));
-  background: rgba(255, 255, 255, 0.08);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: calc(13px * var(--font-scale));
-  color: rgba(255, 255, 255, 0.65);
-  letter-spacing: calc(0.5px * var(--font-scale));
-}
-
 .footer__legal {
   display: flex;
   align-items: center;
@@ -3586,14 +3538,6 @@ body.nav-open .nav__toggleLines::after {
   border-bottom: calc(1px * var(--font-scale)) solid var(--navy-08);
 }
 
-.solutionsPage__detailKicker {
-  margin: 0;
-  color: #9b5b14;
-  font-size: var(--s-3);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-}
-
 /* The detail title is an h2 now; the in-block labels (previously h4, moved to
    h3 so the outline has no skipped level) keep the plain browser h4 look. */
 .solutionsPage__detailBody h3 {
@@ -3903,9 +3847,8 @@ body.nav-open .nav__toggleLines::after {
 
 /* ===== Hamburger nav collapse at ≤980 (fits 5 desktop nav links + portal button) ===== */
 @media (max-width: 980px) {
-  /* mobile: logo on the left edge, hamburger on the right edge */
+  /* mobile: logo on the right edge, hamburger on the left edge */
   .header__inner {
-    flex-direction: row;
     justify-content: space-between;
   }
   .nav__toggle {
@@ -4227,10 +4170,6 @@ body.nav-open .nav__toggleLines::after {
   .hero__asset {
     animation: none;
   }
-
-  .industriesShowcase__hintTrack i {
-    animation: none;
-  }
 }
 
 @keyframes industriesHintSlide {
@@ -4259,13 +4198,9 @@ body.nav-open .nav__toggleLines::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .hero__asset,
-  .industriesShowcase__hintTrack i {
+  .hero__asset {
     animation: none !important;
     will-change: auto !important;
-  }
-  .industriesShowcase__hintTrack i {
-    animation: none !important;
   }
 }
 
@@ -4435,9 +4370,6 @@ body.consent-open .waBtn {
 }
 
 /* --- Industries hint track — amber pill glow --- */
-.industriesShowcase__hintTrack i {
-  box-shadow: calc(2px * var(--font-scale)) 0 var(--s-2) var(--primary-50);
-}
 
 /* ============================================================
    Platform section: dashboard widget panel
@@ -5351,13 +5283,6 @@ body.consent-open .waBtn {
   font-weight: 800;
 }
 
-.contactPage__formSubtitle {
-  margin: 0;
-  font-size: calc(14px * var(--font-scale));
-  color: rgba(11, 31, 42, 0.62);
-  font-weight: 700;
-}
-
 .contactPage__submitBtn {
   width: 100%;
   justify-content: center;
@@ -5744,41 +5669,6 @@ body.consent-open .waBtn {
   font-size: calc(26px * var(--font-scale));
 }
 
-.blogIntroPanel {
-  border: calc(1px * var(--font-scale)) solid var(--navy-12);
-  border-radius: calc(var(--radius) + calc(2px * var(--font-scale)));
-  background:
-    radial-gradient(calc(420px * var(--font-scale)) calc(180px * var(--font-scale)) at 88% 12%, var(--primary-16), transparent 62%),
-    var(--white-90);
-  box-shadow: var(--shadow-soft);
-  padding: calc(14px * var(--font-scale));
-  margin-bottom: var(--s-4);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(10px * var(--font-scale));
-}
-
-.blogIntroPanel__item {
-  border: calc(1px * var(--font-scale)) solid var(--navy-10);
-  border-radius: var(--s-3);
-  background: rgba(255, 255, 255, 0.75);
-  padding: calc(10px * var(--font-scale));
-  display: grid;
-  gap: calc(6px * var(--font-scale));
-}
-
-.blogIntroPanel__item strong {
-  color: var(--navy);
-  font-size: calc(14px * var(--font-scale));
-}
-
-.blogIntroPanel__item span {
-  color: var(--muted);
-  font-weight: 700;
-  font-size: calc(13px * var(--font-scale));
-  line-height: 1.75;
-}
-
 .blogCard {
   border-radius: calc(var(--radius) + calc(2px * var(--font-scale)));
   border: calc(1px * var(--font-scale)) solid var(--navy-12);
@@ -6087,9 +5977,6 @@ body.consent-open .waBtn {
 }
 
 @media (max-width: 980px) {
-  .blogIntroPanel {
-    grid-template-columns: 1fr;
-  }
 
   .blogGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7129,8 +7016,7 @@ body.consent-open .waBtn {
   gap: 16px;
   flex-wrap: wrap;
 }
-.footer--v2 .footer__copyright,
-.footer--v2 .footer__version {
+.footer--v2 .footer__copyright {
   font-family: var(--pp-lat, 'Tajawal', sans-serif);
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -8747,7 +8633,6 @@ html [tabindex]:not([tabindex="-1"]):focus-visible,
 .footer__soon,
 .contactHero__eyebrow,
 .contactHero__points li,
-.contactPage__formSubtitle,
 .formNote,
 .breadcrumbNav__item,
 .blogReadingTime,
@@ -8786,11 +8671,8 @@ html [tabindex]:not([tabindex="-1"]):focus-visible,
 .contactPage__infoList li span,
 .contactPage__infoList li a,
 .formSteps__dots li span,
-.blogIntroPanel__item span,
-.blogIntroPanel__item strong,
 .blogCard__footer .btn,
-.trustStrip__item span,
-.industriesShowcase__hint span {
+.trustStrip__item span {
   font-size: calc(15px * var(--font-scale));
 }
 
@@ -8806,7 +8688,6 @@ html [tabindex]:not([tabindex="-1"]):focus-visible,
 }
 
 .solutionsPage__eyebrow,
-.solutionsPage__detailKicker,
 .solutionsPage__heroBadges li,
 .solutionsPage__useCases span,
 .solutionsPage__sectionKicker,
@@ -9054,8 +8935,7 @@ html[dir="ltr"] .industriesShowcase__card::before {
 
 /* === Review 2026-12: SOLUTIONS + SECTORS === */
 /* Arabic labels: no tracking. */
-.solutionsPage__eyebrow,
-.solutionsPage__detailKicker {
+.solutionsPage__eyebrow {
   letter-spacing: 0;
 }
 
@@ -9378,8 +9258,7 @@ body {
 #solutions .grid.grid--cards .solutionCard:first-child .card__desc,
 .blogCard__desc,
 .processFlow__desc,
-.products-page__flipDesc,
-.contactPage__formSubtitle {
+.products-page__flipDesc {
   font-size: var(--fs-body-sm);
   line-height: var(--lh-text);
 }
@@ -9635,9 +9514,6 @@ main h3,
   #industries .industriesShowcase__grid {
     justify-content: center;
   }
-  .industriesShowcase__hint {
-    display: none;
-  }
 }
 @media (min-width: 981px) {
   .industriesShowcase__card {
@@ -9757,9 +9633,14 @@ body.has-hero-video .header.is-scrolled {
   content: none;
 }
 @media (min-width: 981px) {
+  /* Logo at the right edge, links beside it, portal button at the left edge. */
   .header__inner {
-    justify-content: space-between;
+    gap: 28px;
     padding-block: 14px;
+  }
+  .nav,
+  .nav__menu {
+    flex: 1;
   }
   .header:not(.is-scrolled) .nav__menu,
   .header.is-scrolled .nav__menu {
@@ -9791,7 +9672,7 @@ body.has-hero-video .header.is-scrolled {
   }
   .nav__menu > .btn {
     height: 44px;
-    margin-inline-start: 10px;
+    margin-inline-start: auto;
   }
   /* Over the home video the links sit straight on the picture. */
   body.has-hero-video .header:not(.is-scrolled) .nav__link {
@@ -9848,19 +9729,6 @@ body.has-hero-video .header.is-scrolled {
 .blogCard:hover,
 #blog .homeBlogCard:hover {
   box-shadow: 0 14px 30px rgba(0, 43, 68, 0.1);
-}
-.blogIntroPanel {
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-.blogIntroPanel__item {
-  padding: 16px;
-  border: 0;
-  background: var(--tint);
 }
 .solutionsPage__heroStats li {
   border: 0;
@@ -9924,7 +9792,6 @@ body.has-hero-video .header.is-scrolled {
 .subpage__desc,
 .contactHero__lead,
 .products-page__lede,
-.contactPage__formSubtitle,
 .solutionsPage__detailText,
 .blogCard__desc,
 .finalCta__main p,
@@ -9998,5 +9865,35 @@ body.has-hero-video .header.is-scrolled {
 }
 .homeBlogCard__sub {
   font-size: var(--fs-body-sm);
+}
+
+/* ---- Arabic figures ("24 ساعة") stay on one line in narrow stat cards ---- */
+.trustStrip__item strong {
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .trustStrip__item strong {
+    font-size: clamp(15px, 4.7vw, 26px);
+  }
+}
+
+/* ---- Solution/industry detail: inline link reads as a link; body may shrink ---- */
+.solutionsPage__detailNote a {
+  color: var(--primary-ink, #a34f00);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: normal;
+}
+.solutionsPage__detailBody,
+.solutionsPage__detailBody > * {
+  min-width: 0;
+}
+@media (max-width: 400px) {
+  /* Long button labels: the pair stacks at equal width instead of overflowing. */
+  .solutionsPage__detailActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 /* === end Review 2026-12 R4: PHOTOS + MODERN SHELL === */

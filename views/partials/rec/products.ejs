@@ -3,7 +3,7 @@
     <div class="section__head">
       <p class="solutionsPage__sectionKicker"><%= page.productsSection.kicker %></p>
       <h2 id="recProductsTitle"><%= page.productsSection.title %></h2>
-      <p class="recProducts__lede"><%= page.productsSection.lede %></p>
+      <% if (page.productsSection.lede) { %><p class="recProducts__lede"><%= page.productsSection.lede %></p><% } %>
     </div>
 
     <%# Toggle buttons, not a tablist: these filter one list in place, they do
@@ -39,10 +39,6 @@
             <figure class="recCard__media">
               <%- picture(product.image, { alt: product.imageAlt, sizes: imageSizes.recProductCard, className: 'recCard__img' }) %>
               <div class="recCard__overlay">
-                <%# <bdi> rather than dir="ltr" on the block: dir on a block
-                    element also flips its text alignment, which left-aligned
-                    the Latin tag inside a right-aligned card. %>
-                <p class="recCard__tag"><bdi><%= product.tag %></bdi></p>
                 <h3 class="recCard__title"><%= product.title %></h3>
               </div>
             </figure>
@@ -58,7 +54,6 @@
                 type="button"
                 data-rec-open="<%= product.key %>"
                 data-rec-title="<%= product.title %>"
-                data-rec-tag="<%= product.tag %>"
                 data-rec-image="<%= product.image %>"
                 data-rec-alt="<%= product.imageAlt %>"
                 data-rec-desc="<%= product.desc %>"

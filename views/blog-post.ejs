@@ -29,8 +29,8 @@
             <% if (post.readingTime) { %>
               <span class="blogReadingTime blogReadingTime--lg"><%- icon('clock') %> وقت القراءة: <%= post.readingTime %> دقيقة</span>
             <% } %>
-            <% if (post.tags && post.tags.length) { %>
-              <% post.tags.slice(0, 3).forEach(function(tag){ %>
+            <% if (post.displayTags.length) { %>
+              <% post.displayTags.slice(0, 3).forEach(function(tag){ %>
                 <span class="blogPostHeadMeta__pill blogPostHeadMeta__pill--tag"><%= tag %></span>
               <% }) %>
             <% } %>
@@ -111,10 +111,8 @@
                     </div>
                     <div class="blogCard__body">
                       <div class="blogCard__meta">
-                        <% if (rp.tags && rp.tags.length) { %>
-                          <span class="blogCard__pill"><%= rp.tags[0] %></span>
-                        <% } else { %>
-                          <span class="blogCard__pill">Insight</span>
+                        <% if (rp.displayTags.length) { %>
+                          <span class="blogCard__pill"><%= rp.displayTags[0] %></span>
                         <% } %>
                         <% if (rp.formattedDate) { %><time><%= rp.formattedDate %></time><% } %>
                       </div>

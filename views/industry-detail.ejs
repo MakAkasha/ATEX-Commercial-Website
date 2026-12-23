@@ -50,7 +50,6 @@
           <article class="solutionsPage__detail" aria-labelledby="industry-detail-title">
             <div class="solutionsPage__detailBody">
               <div class="solutionsPage__detailHeader">
-                <p class="solutionsPage__detailKicker">تفاصيل القطاع</p>
                 <h2 id="industry-detail-title"><%= industry.title %></h2>
               </div>
 
@@ -112,7 +111,6 @@
         <section class="section" id="solutions" aria-label="حلول مناسبة لهذا القطاع">
           <div class="container">
             <div class="section__head">
-              <p class="solutionsPage__sectionKicker">RECOMMENDED SOLUTIONS</p>
               <h2>الحلول المناسبة</h2>
             </div>
             <%- include('partials/solutions-grid', { items: relatedSolutions }) %>
@@ -124,7 +122,6 @@
         <section class="section" aria-label="قطاعات ذات صلة">
           <div class="container">
             <div class="section__head">
-              <p class="solutionsPage__sectionKicker">قطاعات ذات صلة</p>
               <h2>قطاعات أخرى</h2>
             </div>
             <%- include('partials/industries-grid', { items: relatedIndustries }) %>
