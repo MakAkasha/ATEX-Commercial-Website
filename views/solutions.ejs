@@ -14,10 +14,9 @@
         <div class="container solutionsPage__heroInner">
           <div class="solutionsPage__heroCopy">
             <span class="solutionsPage__eyebrow">أتكس · الحلول</span>
-            <h1 class="solutionsPage__title">أنظمة المنازل والمباني الذكية في جدة: من التصميم إلى التسليم</h1>
+            <h1 class="solutionsPage__title">أنظمة المنازل والمباني الذكية</h1>
             <p class="solutionsPage__desc">
-              هنا كل الأنظمة التي تركّبها أتكس، من المنزل الذكي وBMS إلى المواقف وشواحن السيارات الكهربائية.
-              افتح صفحة أي نظام لترى ما يشمله، وأين يناسب، وأجوبة الأسئلة الشائعة عنه.
+              كل ما تركّبه أتكس، من التصميم إلى التسليم: المنزل الذكي وBMS والمواقف وشواحن السيارات الكهربائية.
             </p>
             <div class="solutionsPage__heroActions">
               <a class="btn btn--primary" href="/contact-us">اطلب استشارة مشروع</a>
@@ -33,30 +32,18 @@
                 <span>تحسين كفاءة التشغيل في مشاريع نفذتها أتكس</span>
               </li>
               <li>
-                <strong dir="ltr">24h</strong>
+                <strong>24 ساعة</strong>
                 <span>نرد عليك في نفس يوم العمل</span>
               </li>
             </ul>
-
-            <ul class="solutionsPage__heroBadges" aria-label="مزايا تشغيلية">
-              <li>نصمم النظام ونركّبه ونبرمجه ثم نسلّمه لك</li>
-              <li>نربط الإضاءة والتكييف والأمن في تطبيق أو لوحة تحكم واحدة</li>
-              <li>تضيف أنظمة لاحقاً على نفس البنية</li>
-            </ul>
           </div>
 
-          <%# All three sources are 1620x1080. The primary is the first thing in
-              the page's first section, so it is this page's LCP element: eager
-              and high priority. The two stack figures sit beside it and stay
-              lazy — they are secondary and a third of the size. %>
-          <div class="solutionsPage__heroMedia" aria-hidden="true">
+          <%# The figure is the first thing in the page's first section, so it is
+              this page's LCP element: eager and high priority. %>
+          <div class="solutionsPage__heroMedia solutionsPage__heroMedia--single" aria-hidden="true">
             <figure class="solutionsPage__heroPrimary">
-              <%- picture('/assets/solutions/smart-building.webp', { alt: '', sizes: imageSizes.solutionsHeroPrimary, loading: 'eager', fetchpriority: 'high', width: 1620, height: 1080 }) %>
+              <%- picture('/assets/solutions/smart-building.webp', { alt: '', sizes: imageSizes.solutionDetailHero, loading: 'eager', fetchpriority: 'high', width: 1620, height: 1080 }) %>
             </figure>
-            <div class="solutionsPage__heroStack">
-              <figure><%- picture('/assets/solutions/smart-office.webp', { alt: '', sizes: imageSizes.solutionsHeroStack, width: 1620, height: 1080 }) %></figure>
-              <figure><%- picture('/assets/solutions/security-Systems.webp', { alt: '', sizes: imageSizes.solutionsHeroStack, width: 1620, height: 1080 }) %></figure>
-            </div>
           </div>
         </div>
       </section>
@@ -68,9 +55,7 @@
       <section class="section" id="solutions">
         <div class="container">
           <div class="section__head">
-            <p class="solutionsPage__sectionKicker">SOLUTIONS CATALOG</p>
-            <h2>اختر النظام الذي يناسب مشروعك</h2>
-            <p>كل بطاقة تفتح صفحة النظام: ما يشمله، وأين يناسب، وأسئلة العملاء عنه.</p>
+            <h2>جميع الأنظمة</h2>
           </div>
 
           <%- include('partials/solutions-grid', { items: solutions }) %>
@@ -78,7 +63,7 @@
       </section>
 
       <%- include('partials/final-cta', { 
-        heading: 'هل تحتاج دمج أكثر من حل في مشروع واحد؟',
+        heading: 'تحتاج أكثر من نظام؟',
         subheading: 'يرتب لك فريق أتكس خطة تنفيذ واحدة تحدد أي نظام نركّبه أولاً وكيف ترتبط الأنظمة ببعضها.',
         mainAction: '<a class="btn btn--primary" href="/contact-us">ابدأ المناقشة الفنية</a>',
         cardHeading: 'استشارة فنية مجانية',

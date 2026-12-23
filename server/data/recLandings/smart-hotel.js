@@ -5,7 +5,7 @@
  *
  * Unlike smart-home.js and smart-villa.js, this page is not ported from a
  * pre-rebuild brochure page: it is written for one reader, the Director of
- * Engineering of a 40-120 key hotel in Jeddah — the person who holds the
+ * Engineering of a 40-120 key hotel in Saudi Arabia — the person who holds the
  * technical veto — with hotel owners and MEP consultants reading over his
  * shoulder. So the copy rules here are different from the other two:
  *
@@ -36,7 +36,7 @@
 const { withEmphasis } = require("./emphasis");
 const { PARTNER_LOGOS, SALES_PHONE, TESTIMONIALS, WHATSAPP_NUMBER } = require("./shared");
 
-const title = "نظام إدارة غرف الفنادق GRMS في جدة";
+const title = "نظام إدارة غرف الفنادق GRMS";
 
 module.exports = {
   slug: "smart-hotel",
@@ -45,9 +45,9 @@ module.exports = {
   title,
   englishTitle: "Guest Room Management System (GRMS) for Hotels",
 
-  metaTitle: "نظام إدارة غرف الفنادق GRMS على KNX في جدة | أتكس",
+  metaTitle: "نظام إدارة غرف الفنادق GRMS على KNX في السعودية | أتكس",
   metaDescription:
-    "نظام إدارة غرف الفنادق GRMS على معيار KNX المفتوح في جدة: منطق الإشغال، منظم الحرارة الذكي، تكامل PMS و BMS، وتسليم ملف البرمجة مفتوحاً بلا قفل.",
+    "نظام إدارة غرف الفنادق GRMS على معيار KNX المفتوح في السعودية: منطق الإشغال، منظم الحرارة الذكي، تكامل PMS و BMS، وتسليم ملف البرمجة مفتوحاً بلا قفل.",
   ogImage: "/assets/solutions/smart-hotel.webp",
 
   wa: { number: WHATSAPP_NUMBER, phone: SALES_PHONE },
@@ -60,9 +60,9 @@ module.exports = {
     // Non-breaking spaces bind the Latin tokens to the Arabic word they belong
     // to. Without them the wrap strands "GRMS" at the head of line two, which
     // reads as a new clause rather than the end of the noun phrase.
-    h1: "نظام إدارة غرف الفنادق GRMS بمعيار مفتوح",
-    h1Highlight: "بمعيار مفتوح",
-    lede: "أتمتة الفنادق على KNX لفنادق 40-120 غرفة في جدة: منطق الإشغال، الإضاءة، التكييف، وتكامل PMS. الغرفة تعمل كاملة بدون إنترنت.",
+    h1: "إدارة غرف الفنادق GRMS",
+    h1Highlight: "GRMS",
+    lede: "أتمتة الفنادق على معيار KNX المفتوح لفنادق 40-120 غرفة في السعودية: منطق الإشغال، الإضاءة، التكييف، وتكامل PMS. الغرفة تعمل كاملة بدون إنترنت.",
     chips: [
       "بطاقة الغرفة ومنطق الإشغال",
       "منظم الحرارة الذكي لكل غرفة",
@@ -73,7 +73,7 @@ module.exports = {
     stats: [
       { value: "0", label: "اعتماد على الإنترنت في تشغيل الغرفة" },
       { value: "+40%", label: "تحسين في كفاءة التشغيل في مشاريع نفذتها أتكس" },
-      { value: "24h", label: "فريق دعم فني في جدة يرد عليك في نفس يوم العمل" },
+      { value: "24 ساعة", label: "فريق دعم فني يرد عليك في نفس يوم العمل" },
     ],
     // A still, not the shared hero footage: the video is 2.2-2.9MB and this
     // page's audience arrives on cellular. The poster carries the frame on its
@@ -89,7 +89,7 @@ module.exports = {
    */
   primaryCta: {
     label: "احجز معاينة موقع مجانية",
-    waText: "السلام عليكم، أنا من الإدارة الهندسية في فندق بجدة وأرغب في حجز معاينة موقع مجانية لنظام GRMS.",
+    waText: "السلام عليكم، أنا من الإدارة الهندسية في فندق وأرغب في حجز معاينة موقع مجانية لنظام GRMS.",
   },
   secondaryCta: { label: "أو اترك رقمك", target: "quote" },
 
@@ -107,15 +107,14 @@ module.exports = {
 
   productsSection: {
     kicker: "مكوّنات النظام",
-    title: "ماذا يفعل نظام GRMS داخل الغرفة",
-    lede: "ثمانية أجزاء تعمل على ناقل واحد داخل الغرفة. اختر جزءاً، أو تصفّح الكل.",
+    title: "GRMS داخل الغرفة",
+    lede: "ثمانية أجزاء تعمل على ناقل واحد داخل الغرفة.",
   },
 
   products: [
     {
       key: "room",
       category: "room",
-      tag: "Room Panel",
       title: "لوحة التحكم بالغرفة",
       image: "/assets/products/banners/screens.webp",
       imageAlt: "لوحة التحكم بغرفة الفندق من أتكس",
@@ -130,7 +129,6 @@ module.exports = {
     {
       key: "occupancy",
       category: "occupancy",
-      tag: "Occupancy Logic",
       title: "بطاقة الغرفة ومنطق الإشغال",
       image: "/assets/products/banners/keycard.webp",
       imageAlt: "قارئ بطاقة الغرفة على قفل الباب في الفندق",
@@ -145,7 +143,6 @@ module.exports = {
     {
       key: "hvac",
       category: "hvac",
-      tag: "HVAC Control",
       title: "التحكم بالتكييف داخل الغرفة",
       image: "/assets/solutions/smart-hotel.webp",
       imageAlt: "لوحة التحكم بالمناخ داخل غرفة الفندق",
@@ -160,7 +157,6 @@ module.exports = {
     {
       key: "door",
       category: "door",
-      tag: "Door & Access",
       title: "القفل وحالة الباب",
       image: "/assets/products/banners/locks.webp",
       imageAlt: "أقفال غرف الفنادق وحالة الباب",
@@ -175,7 +171,6 @@ module.exports = {
     {
       key: "service",
       category: "service",
-      tag: "Guest Service",
       title: "لوحة الخدمة الخارجية DND و MUR",
       image: "/assets/products/banners/doorplates.webp",
       imageAlt: "لوحة عدم الإزعاج وطلب تنظيف الغرفة",
@@ -190,7 +185,6 @@ module.exports = {
     {
       key: "lighting",
       category: "lighting",
-      tag: "Lighting Control",
       title: "إضاءة الغرفة والمشاهد",
       image: "/assets/solutions/smart-ligting.webp",
       imageAlt: "التحكم بإضاءة غرف الفندق",
@@ -205,7 +199,6 @@ module.exports = {
     {
       key: "dashboard",
       category: "dashboard",
-      tag: "Engineering Dashboard",
       title: "لوحة التشغيل للإدارة الهندسية",
       image: "/assets/solutions/ICT-Systems.webp",
       imageAlt: "لوحة تشغيل مركزية لغرف الفندق",
@@ -220,7 +213,6 @@ module.exports = {
     {
       key: "public",
       category: "public",
-      tag: "Public Areas",
       title: "الممرات والمناطق العامة والواجهة",
       image: "/assets/solutions/security-Systems.webp",
       imageAlt: "التحكم بإضاءة الممرات والمناطق العامة في الفندق",
@@ -235,12 +227,8 @@ module.exports = {
   ],
 
   integration: {
-    // Latin kicker, rendered dir="ltr" like the other two pages. It is also the
-    // page's one natural English mention of the phrase MEP consultants search
-    // in English — the Arabic body carries the term as GRMS everywhere else.
-    kicker: "Guest Room Management System",
-    title: "ما الذي يتكامل معه النظام، وكيف",
-    lede: "نظام إدارة غرف الفنادق يربط الغرفة بـ PMS و BMS ومنظومة الدخول والتكييف. هذه الطبقات الثلاث التي نسلّمها، وما تتحدث به كل طبقة.",
+    title: "التكامل مع أنظمة الفندق",
+    lede: "نظام إدارة غرف الفنادق يربط الغرفة بـ PMS و BMS ومنظومة الدخول والتكييف.",
     layers: [
       {
         name: "الطبقة الميدانية",
@@ -271,7 +259,6 @@ module.exports = {
       },
     ],
     sidecard: {
-      kicker: "Handover",
       title: "ما تستلمه عند التسليم",
       lede: "بهذه الملفات يستطيع فريقك، أو أي جهة تعمل على KNX، تشغيل النظام وتعديله وتوسعته لاحقاً.",
       items: [
@@ -281,7 +268,7 @@ module.exports = {
         },
         {
           title: "مخططات كما نُفّذت",
-          body: "مخططات as-built لمسارات الناقل ولوحات الأدوار، وقائمة الأجهزة بأرقامها ومواقعها غرفة غرفة.",
+          body: "مسارات الناقل ولوحات الأدوار كما نُفّذت، وقائمة الأجهزة بأرقامها ومواقعها غرفة غرفة.",
         },
         {
           title: "تدريب ودعم وضمان",
@@ -293,7 +280,7 @@ module.exports = {
 
   journey: {
     kicker: "خطوات التنفيذ",
-    title: "كيف ننفّذ في فندق يعمل ولا يستطيع إغلاق أدوار",
+    title: "التنفيذ والفندق يعمل",
     steps: [
       {
         n: "1",
@@ -325,7 +312,7 @@ module.exports = {
 
   roi: {
     kicker: "العائد التشغيلي",
-    title: "ماذا يتغيّر في تشغيل الفندق",
+    title: "أثره على التشغيل",
     cards: [
       {
         icon: "bolt",
@@ -352,7 +339,7 @@ module.exports = {
 
   sustainability: {
     kicker: "المعيار المفتوح",
-    title: "ماذا يحدث لمبناك إذا اختفى المقاول",
+    title: "نظام لا يرتبط بمقاول",
     items: [
       {
         title: "KNX معيار دولي مفتوح",
@@ -372,12 +359,12 @@ module.exports = {
 
   proof: {
     kicker: "مراجع معلنة",
-    title: "19 عميلاً بأسمائهم على موقعنا",
+    title: "عملاؤنا بأسمائهم",
     // Load-bearing and must not be dropped: these are property-development
     // clients, not hotels. ATEX has hotel experience but it is not cleared to
     // name, and the page must not leave a reader believing a hotel reference
     // list exists behind this section.
-    lede: "الشهادات أدناه من شركات تطوير عقاري نفّذنا لها مشاريع، وليست من فنادق. نعرضها مرجعاً على طريقة عملنا، ودليلاً على أننا جهة قائمة في جدة بعملاء يمكن التحقق منهم.",
+    lede: "19 عميلاً بأسمائهم على موقعنا. الشهادات أدناه من شركات تطوير عقاري نفّذنا لها مشاريع، وليست من فنادق.",
     logos: PARTNER_LOGOS,
     testimonials: TESTIMONIALS,
   },
@@ -414,7 +401,7 @@ module.exports = {
         a: "فريقكم. ندرّب ثلاث جهات بشكل منفصل: الإدارة الهندسية على لوحة التشغيل والأعطال والتعديل، الاستقبال على تهيئة الغرفة وحالات PMS، والإشراف الداخلي على حالات الخدمة. يبقى بعدها ضمان استبدال لمدة سنتين ودعم واتساب، ونرد عليك في نفس يوم العمل. التركيب والتشغيل بفنيين معتمدين. الدعم عقد خدمة اختياري، والنظام يعمل من دونه.",
       },
       {
-        q: "هل لديكم مرجع فندقي في جدة يمكننا زيارته؟",
+        q: "هل لديكم مرجع فندقي يمكننا زيارته؟",
         a: "عملاؤنا المعلنون بأسمائهم على موقعنا 19 شركة تطوير عقاري، وهؤلاء ليسوا فنادق. لدينا خبرة فندقية منفّذة لكن تفاصيلها لم تُصرَّح للنشر بعد، ولن نذكر اسم عميل قبل موافقته. ما نقترحه بدل ذلك هو ما يثبت خبرتنا: غرفة نموذجية واحدة في فندقكم، تختبرها إدارتكم الهندسية بنفسها قبل أي التزام على بقية الغرف.",
       },
     ],

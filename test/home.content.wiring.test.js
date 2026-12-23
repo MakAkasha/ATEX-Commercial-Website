@@ -74,7 +74,7 @@ describe("home hero — stored content reaches the page", () => {
   it("renders the stored kicker, not a hardcoded line", () => {
     const html = renderHeroCopy({ hero: { kicker: "إنترنت الأشياء — جدة" } });
     assert.match(html, /إنترنت الأشياء — جدة/);
-    assert.doesNotMatch(html, /IoT Solutions/);
+    assert.doesNotMatch(html, /المملكة العربية السعودية/);
   });
 
   it("renders both stored button labels", () => {
@@ -87,7 +87,7 @@ describe("home hero — stored content reaches the page", () => {
 
   it("falls back to the shipped copy when nothing is stored", () => {
     const html = renderHeroCopy({});
-    assert.match(html, /IoT Solutions/);
+    assert.match(html, /المملكة العربية السعودية/);
     assert.match(html, /ابدأ مشروعك الآن/);
     assert.match(html, /استكشف الحلول/);
   });

@@ -20,7 +20,7 @@
             </nav>
             <span class="solutionsPage__eyebrow">أتكس · الحلول</span>
             <h1 class="solutionsPage__title"><%= solution.h1 || solution.title %></h1>
-            <p class="solutionsPage__desc"><%= solution.summary %></p>
+            <p class="solutionsPage__desc"><%= solution.lead || solution.summary %></p>
 
             <div class="solutionsPage__heroActions">
               <a class="btn btn--primary" href="/contact-us">اطلب استشارة لهذا الحل</a>
@@ -58,12 +58,14 @@
           <article class="solutionsPage__detail" aria-labelledby="solution-detail-title">
             <div class="solutionsPage__detailBody">
               <div class="solutionsPage__detailHeader">
-                <p class="solutionsPage__detailKicker">تفاصيل الحل</p>
                 <h2 id="solution-detail-title"><%= solution.title %></h2>
               </div>
 
               <div class="solutionsPage__detailIntro">
                 <p class="solutionsPage__detailText"><%= solution.details %></p>
+                <% if (solution.longIntro) { %>
+                  <p class="solutionsPage__detailText"><%= solution.longIntro %></p>
+                <% } %>
               </div>
 
               <% if (Array.isArray(solution.benefits) && solution.benefits.length) { %>
@@ -98,23 +100,6 @@
                   </div>
                 </section>
               </div>
-
-              <% if (solution.pageGoal || solution.longIntro) { %>
-                <div class="solutionsPage__detailMeta">
-                  <% if (solution.pageGoal) { %>
-                    <section class="solutionsPage__metaBlock">
-                      <h3>هدف الحل</h3>
-                      <p class="solutionsPage__detailText"><%= solution.pageGoal %></p>
-                    </section>
-                  <% } %>
-                  <% if (solution.longIntro) { %>
-                    <section class="solutionsPage__metaBlock">
-                      <h3>نظرة أوسع</h3>
-                      <p class="solutionsPage__detailText"><%= solution.longIntro %></p>
-                    </section>
-                  <% } %>
-                </div>
-              <% } %>
 
               <% if (Array.isArray(solution.faqs) && solution.faqs.length) { %>
                 <section class="solutionsPage__metaBlock subpage__fullCol">
@@ -152,8 +137,7 @@
         <section class="section" aria-label="قطاعات مرتبطة">
           <div class="container">
             <div class="section__head">
-              <p class="solutionsPage__sectionKicker">قطاعات ذات صلة</p>
-              <h2>قطاعات يرتبط بها هذا الحل</h2>
+              <h2>القطاعات المناسبة</h2>
             </div>
             <%- include('partials/industries-grid', { items: relatedIndustries }) %>
           </div>
@@ -166,9 +150,7 @@
         <section class="section" id="solutions" aria-label="حلول ذات صلة">
           <div class="container">
             <div class="section__head">
-              <p class="solutionsPage__sectionKicker">حلول ذات صلة</p>
-              <h2>حلول أخرى قد تهمكم</h2>
-              <p>أنظمة أخرى تركّبها أتكس.</p>
+              <h2>حلول أخرى</h2>
             </div>
 
             <%- include('partials/solutions-grid', { items: relatedSolutions }) %>

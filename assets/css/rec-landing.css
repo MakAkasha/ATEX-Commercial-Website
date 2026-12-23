@@ -498,19 +498,6 @@
   padding: var(--s-4);
   color: #fff;
 }
-.recPage .recCard__tag {
-  justify-self: start;
-  margin: 0;
-  padding: calc(3px * var(--font-scale)) var(--s-2);
-  border-radius: var(--radius-pill);
-  /* Ink, not a white wash: over a bright photo region the frosted version left
-     13px #fff at 2.42:1 and read as a smudge rather than a label. */
-  background: rgba(0, 27, 44, 0.62);
-  backdrop-filter: blur(calc(6px * var(--font-scale)));
-  font-size: var(--rec-micro);
-  font-weight: 700;
-  color: #fff;
-}
 .recPage .recCard__title {
   margin: 0;
   font-size: var(--rec-h3);
@@ -892,12 +879,6 @@
   color: #fff;
   box-shadow: var(--rec-e2);
 }
-.recPage .recStack__sideKicker {
-  margin: 0;
-  font-size: var(--rec-micro);
-  font-weight: 700;
-  color: var(--primary-2);
-}
 .recPage .recStack__sideTitle {
   margin: var(--s-2) 0;
   font-size: var(--rec-h3);
@@ -1119,16 +1100,6 @@
   display: grid;
   gap: var(--s-3);
   align-content: start;
-}
-.recPage .recModal__tag {
-  justify-self: start;
-  margin: 0;
-  padding: calc(3px * var(--font-scale)) var(--s-2);
-  border-radius: var(--radius-pill);
-  background: var(--primary-16);
-  color: var(--accent-text);
-  font-size: var(--rec-micro);
-  font-weight: 700;
 }
 .recPage .recModal__title {
   margin: 0;
@@ -1429,5 +1400,12 @@
   }
   .recPage--hotels .recHero__lede {
     max-inline-size: 34em;
+  }
+}
+
+/* Values with an Arabic unit ("24 ساعة", "5 دقائق") fit their tile on phones and tablets. */
+@media (max-width: 980px) {
+  .recPage .recHero__statValue {
+    font-size: clamp(18px, 5.8vw, 32px);
   }
 }

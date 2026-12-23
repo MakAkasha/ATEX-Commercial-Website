@@ -76,7 +76,6 @@
     if (!dialog || typeof dialog.showModal !== "function") return;
 
     var image = $("#recModalImage");
-    var tag = $("#recModalTag");
     var title = $("#recModalTitle");
     var desc = $("#recModalDesc");
     var extra = $("#recModalExtra");
@@ -88,7 +87,6 @@
 
       image.src = trigger.getAttribute("data-rec-image") || "";
       image.alt = trigger.getAttribute("data-rec-alt") || "";
-      tag.textContent = trigger.getAttribute("data-rec-tag") || "";
       title.textContent = trigger.getAttribute("data-rec-title") || "";
       desc.textContent = trigger.getAttribute("data-rec-desc") || "";
       extra.textContent = trigger.getAttribute("data-rec-extra") || "";
